@@ -239,14 +239,33 @@ dialog::backdrop{background:rgba(2,3,6,.85)}
 @media(max-width:760px){.screens,.posts,.comms,.studio,.crew,.duo{grid-template-columns:minmax(0,1fr)}.entries li{grid-template-columns:minmax(0,1fr);gap:4px}.tenets{grid-template-columns:minmax(0,1fr)}.cover{aspect-ratio:16/10}}
 @media(max-width:600px){.services,.grid3,.folio,.strip{grid-template-columns:minmax(0,1fr)}.folio .card.big{grid-column:auto;grid-row:auto}.gallery,.frames{grid-auto-rows:150px}.row{grid-template-columns:minmax(0,1fr)}.side .post{flex-direction:column}.side .post .art{flex:none;aspect-ratio:16/9}.feature{min-height:260px}.reel{grid-template-columns:96px minmax(0,1fr)}.article p{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.arrive::after,.arrive h2{animation:none}.card,.btn,.pill{transition:none}}
+/* opening logo intro */
+.intro{position:fixed;inset:0;z-index:60;background:#05070b;transition:opacity .7s ease}
+.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.intro.out{opacity:0;pointer-events:none}
+.intro .ctl{position:absolute;right:max(3vw,16px);bottom:max(3vw,16px);display:flex;flex-wrap:wrap;gap:10px}
+.intro .btn{background:rgba(5,7,11,.55)}
 </style>
 </head>
 <body>
+<div class="intro" id="intro" hidden aria-label="Outervision logo intro"><video id="iv" muted playsinline preload="auto"></video><div class="ctl"><button class="btn" id="isnd" type="button">Sound on</button><button class="btn" id="iskip" type="button">Skip intro</button></div></div>
+<script>
+{const o=document.getElementById('intro'),v=document.getElementById('iv');let seen=false;try{seen=sessionStorage.getItem('ov-intro')==='1'}catch(e){}
+if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ o.hidden=false;document.documentElement.style.overflow='hidden';
+ v.src=matchMedia('(max-aspect-ratio: 4/5)').matches?'assets/intro-vertical.mp4':'assets/intro.mp4';
+ let done=false;const end=()=>{if(done)return;done=true;try{sessionStorage.setItem('ov-intro','1')}catch(e){}o.classList.add('out');document.documentElement.style.overflow='';setTimeout(()=>o.remove(),800)};
+ v.addEventListener('ended',end);v.addEventListener('error',end);document.getElementById('iskip').addEventListener('click',end);
+ document.getElementById('isnd').addEventListener('click',e=>{v.muted=false;v.currentTime=0;v.play().catch(()=>{});e.currentTarget.remove()});
+ addEventListener('keydown',e=>{if(e.key==='Escape')end()});
+ const p=v.play();if(p&&p.catch)p.catch(end);setTimeout(()=>{if(v.currentTime===0)end()},3000);setTimeout(end,16000);
+}else o.remove()}
+</script>
 <canvas id="cosmos" aria-hidden="true"></canvas>
 <header class="nav">
   <a class="logo" href="#bridge" aria-label="Outervision home">
     <svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="18" ry="7" fill="none" stroke="#bfe9f2" stroke-width="2" transform="rotate(-20 20 20)"/><circle cx="20" cy="20" r="9" fill="#ff5b3a"/><circle cx="23" cy="17" r="3" fill="#05070b"/></svg>
-    Outervision
+    OUTERVISION
   </a>
   <nav class="links" id="links">
     <a href="#studio">Studio</a><a href="#missions">Missions</a><a href="#portfolio">Portfolio</a><a href="#blog">Blog</a><a href="#gallery">Gallery</a><a href="#videos">Videos</a><a href="#crew">Crew</a><a href="#comms">Comms</a>
@@ -414,9 +433,9 @@ dialog::backdrop{background:rgba(2,3,6,.85)}
 
 <footer>
   <div class="wrap foot">
-    <a class="logo" href="#bridge"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="18" ry="7" fill="none" stroke="#bfe9f2" stroke-width="2" transform="rotate(-20 20 20)"/><circle cx="20" cy="20" r="9" fill="#ff5b3a"/><circle cx="23" cy="17" r="3" fill="#05070b"/></svg>Outervision</a>
+    <a class="logo" href="#bridge"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="18" ry="7" fill="none" stroke="#bfe9f2" stroke-width="2" transform="rotate(-20 20 20)"/><circle cx="20" cy="20" r="9" fill="#ff5b3a"/><circle cx="23" cy="17" r="3" fill="#05070b"/></svg>OUTERVISION</a>
     <nav><a href="#studio">Studio</a><a href="#missions">Missions</a><a href="#portfolio">Portfolio</a><a href="#blog">Blog</a><a href="#gallery">Gallery</a><a href="#videos">Videos</a><a href="#crew">Crew</a><a href="#comms">Comms</a></nav>
-    <small>Outervision. See beyond. Create without limits. © 2026</small>
+    <small>OUTERVISION. See beyond. Create without limits. © 2026</small>
   </div>
 </footer>
 
