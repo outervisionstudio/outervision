@@ -1,0 +1,23 @@
+{
+  "tagline": "See beyond. Create without limits.",
+  "intro": "A forward-thinking creative studio that transforms ideas into powerful visual experiences.",
+  "statement": "We don't just create content. We create experiences, shape perspectives and make ideas unforgettable.",
+  "philosophy": "Seeing beyond the ordinary.",
+  "approach": "Creativity without limits. Storytelling without boundaries.",
+  "promise": "Turning extraordinary ideas into extraordinary visual experiences.",
+  "studio_title": "Every brand has a story worth telling",
+  "studio_text": "We go beyond traditional video production, combining creativity, technology and storytelling to help brands communicate their vision in extraordinary ways.\n\nOur role is to discover a story's potential, push creative boundaries, and turn that vision into something people can see, feel and remember.",
+  "services": [
+    {"icon": "film", "title": "Cinematic film production", "text": "From concept to final grade, shot for the big screen."},
+    {"icon": "doc", "title": "Documentaries", "text": "True stories told with the craft and scale of cinema."},
+    {"icon": "dir", "title": "Creative direction", "text": "The vision, look and voice that hold a brand together."},
+    {"icon": "motion", "title": "Motion graphics", "text": "Ideas made kinetic, for titles, launches and campaigns."},
+    {"icon": "anim", "title": "Animation", "text": "Characters and worlds that live past the last frame."},
+    {"icon": "digital", "title": "Digital content", "text": "Social-first films and series built to be shared."}
+  ],
+  "crew_intro": "Outervision is led by its two co-founders, who share the role of co-CEO and steer the studio together.",
+  "email_general": "hello@outervision.studio",
+  "email_press": "press@outervision.studio",
+  "email_careers": "crew@outervision.studio",
+  "sample_note": "Projects, posts, media and log entries across the site are sample content to show the layout."
+}
