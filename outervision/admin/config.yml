@@ -1,5 +1,6 @@
 # Outervision admin dashboard (Decap CMS)
 # Connected to the GitHub repository outervisionstudio/outervision.
+# The site lives in the repository's "outervision" folder, so every path below starts with outervision/.
 
 backend:
   name: github
@@ -16,7 +17,7 @@ display_url: /
 logo_url: /admin/logo.svg
 
 # Where uploaded photos and images are stored
-media_folder: images/uploads
+media_folder: outervision/images/uploads
 public_folder: /images/uploads
 
 collections:
@@ -27,7 +28,7 @@ collections:
 
       - name: posts
         label: Blog posts
-        file: content/posts.json
+        file: outervision/content/posts.json
         fields:
           - name: items
             label: Posts
@@ -47,7 +48,7 @@ collections:
 
       - name: missions
         label: Projects and photo albums
-        file: content/missions.json
+        file: outervision/content/missions.json
         fields:
           - name: items
             label: Projects
@@ -73,9 +74,41 @@ collections:
               - { name: palette, label: Artwork colours (when no cover image), widget: select, options: [ember, tide, dusk, ice, jade, void], default: void }
               - { name: art, label: Artwork scene (when no cover image), widget: select, options: [planet, mount, sun, tide, city], default: planet }
 
+      - name: portfolio
+        label: Portfolio (past work)
+        file: outervision/content/portfolio.json
+        fields:
+          - name: items
+            label: Work
+            label_singular: piece of work
+            widget: list
+            add_to_top: true
+            summary: "{{fields.year}} · {{fields.title}} · {{fields.client}}"
+            hint: "The first item is shown largest on the Portfolio page and the home page."
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: client, label: Client, widget: string }
+              - { name: year, label: Year, widget: string, required: false }
+              - { name: category, label: Category, widget: select, options: ["Brand film", "Commercial", "Documentary", "Music video", "Motion graphics", "Animation", "Digital content", "Short film"] }
+              - { name: summary, label: One-line summary, widget: text }
+              - { name: services, label: What we did, widget: list, required: false, hint: "Separate with commas, for example Creative direction, Motion graphics" }
+              - { name: url, label: YouTube or Vimeo link, widget: string, required: false, hint: "Optional. The film plays at the top of the case study." }
+              - { name: cover, label: Cover image, widget: image, required: false, hint: "Optional. YouTube videos use their own thumbnail; otherwise generated artwork is used." }
+              - { name: body, label: The story behind the work, widget: markdown, required: false }
+              - name: photos
+                label: Stills and behind-the-scenes photos
+                label_singular: photo
+                widget: list
+                required: false
+                fields:
+                  - { name: image, label: Photo, widget: image }
+                  - { name: caption, label: Caption, widget: string, required: false }
+              - { name: palette, label: Artwork colours (when no cover image), widget: select, options: [ember, tide, dusk, ice, jade, void], default: void }
+              - { name: art, label: Artwork scene (when no cover image), widget: select, options: [planet, mount, sun, tide, city], default: planet }
+
       - name: videos
         label: Videos
-        file: content/videos.json
+        file: outervision/content/videos.json
         fields:
           - name: items
             label: Videos
@@ -95,7 +128,7 @@ collections:
 
       - name: log
         label: Ship's log (news and updates)
-        file: content/log.json
+        file: outervision/content/log.json
         fields:
           - name: items
             label: Entries
@@ -111,7 +144,7 @@ collections:
 
       - name: crew
         label: Crew
-        file: content/crew.json
+        file: outervision/content/crew.json
         fields:
           - name: items
             label: People
@@ -128,7 +161,7 @@ collections:
 
       - name: site
         label: Home page and contact details
-        file: content/site.json
+        file: outervision/content/site.json
         fields:
           - { name: tagline, label: Tagline, widget: string }
           - { name: intro, label: Intro line under the name, widget: text }

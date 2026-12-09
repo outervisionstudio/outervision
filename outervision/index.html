@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Outervision</title>
-<meta name="claude:search" content="A cinematic multi-page website for Outervision, a creative studio for film, documentary, creative direction, motion graphics, animation and digital content. Visitors start in a starship cockpit, then scroll through a sequence of different galaxies while browsing projects, a blog with full articles, photo galleries per project, a video library, the co-founders page and a contact form. Dark space theme with coral and ice-blue accents, like a sci-fi movie studio homepage.">
+<meta name="claude:search" content="A cinematic multi-page website for Outervision, a creative studio for film, documentary, creative direction, motion graphics, animation and digital content. Visitors start in a starship cockpit, then scroll through a sequence of different galaxies while browsing projects, a blog with full articles, photo galleries per project, a portfolio of past work with case studies, a video library, the co-founders page and a contact form. Dark space theme with coral and ice-blue accents, like a sci-fi movie studio homepage.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,6 +171,29 @@ p{margin:0}
 .frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;gap:14px}
 .frames .shot:nth-child(5n+1){grid-column:span 2;grid-row:span 2}
 .count{font-size:14px;color:var(--ice);margin-top:6px}
+/* portfolio */
+.folio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.folio .card.big{grid-column:span 2;grid-row:span 2}
+.folio .card.big .art{aspect-ratio:auto;flex:1;min-height:300px}
+.folio .card.big h3{font-size:clamp(20px,2.4vw,30px)}
+.client{font-size:14px;color:var(--ice);margin-top:6px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);align-items:start;margin-top:36px}
+.case .article{padding:0;margin:0;max-width:none}
+.facts{display:grid;gap:0;padding:6px 22px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.facts div{padding:14px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border:0}
+.facts span{display:block;font-size:13px;color:var(--dim)}
+.facts b{font-weight:600}
+.reelbox{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000}
+.reelbox svg,.reelbox img,.reelbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:200px;gap:14px;margin-top:36px}
+/* warp jump: arrival scan */
+.arrive{position:relative}
+.arrive::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--ice),var(--coral),var(--ice),transparent);box-shadow:0 0 24px var(--ice);animation:scan 1.1s cubic-bezier(.2,.7,.2,1) forwards;pointer-events:none;z-index:5}
+.arrive h2{animation:lock 1s ease-out}
+@keyframes scan{0%{top:0;opacity:1}85%{opacity:.9}100%{top:100%;opacity:0}}
+@keyframes lock{0%{opacity:.2;letter-spacing:.12em;filter:blur(4px)}100%{opacity:1;letter-spacing:-.01em;filter:none}}
+.jumping .pill{border-color:var(--ice)}
 /* comms */
 .comms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
 .comms .lead{color:var(--dim);margin-top:14px}
@@ -212,10 +235,10 @@ dialog::backdrop{background:rgba(2,3,6,.85)}
 .article blockquote{margin:28px 0;padding-left:20px;border-left:3px solid var(--coral);font-size:20px}
 .hp{position:absolute;left:-9999px}
 @media(max-width:1100px){.links{display:none}.nav .btn{display:none}.burger{display:block}.links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:12px 16px 18px;background:var(--bg);border-bottom:1px solid var(--line)}.links.open a{padding:14px 12px;font-size:16px}}
-@media(max-width:980px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery,.frames{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-in{grid-template-columns:minmax(0,1fr);padding-top:calc(60vw + 60px)}.hud{justify-self:start}.planet{width:72vw;right:-16vw;top:60px}}
+@media(max-width:980px){.grid3,.folio{grid-template-columns:repeat(2,minmax(0,1fr))}.case{grid-template-columns:minmax(0,1fr)}.gallery,.frames{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-in{grid-template-columns:minmax(0,1fr);padding-top:calc(60vw + 60px)}.hud{justify-self:start}.planet{width:72vw;right:-16vw;top:60px}}
 @media(max-width:760px){.screens,.posts,.comms,.studio,.crew,.duo{grid-template-columns:minmax(0,1fr)}.entries li{grid-template-columns:minmax(0,1fr);gap:4px}.tenets{grid-template-columns:minmax(0,1fr)}.cover{aspect-ratio:16/10}}
-@media(max-width:600px){.services,.grid3{grid-template-columns:minmax(0,1fr)}.gallery,.frames{grid-auto-rows:150px}.row{grid-template-columns:minmax(0,1fr)}.side .post{flex-direction:column}.side .post .art{flex:none;aspect-ratio:16/9}.feature{min-height:260px}.reel{grid-template-columns:96px minmax(0,1fr)}.article p{font-size:17px}}
-@media(prefers-reduced-motion:reduce){.card,.btn,.pill{transition:none}}
+@media(max-width:600px){.services,.grid3,.folio,.strip{grid-template-columns:minmax(0,1fr)}.folio .card.big{grid-column:auto;grid-row:auto}.gallery,.frames{grid-auto-rows:150px}.row{grid-template-columns:minmax(0,1fr)}.side .post{flex-direction:column}.side .post .art{flex:none;aspect-ratio:16/9}.feature{min-height:260px}.reel{grid-template-columns:96px minmax(0,1fr)}.article p{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.arrive::after,.arrive h2{animation:none}.card,.btn,.pill{transition:none}}
 </style>
 </head>
 <body>
@@ -226,7 +249,7 @@ dialog::backdrop{background:rgba(2,3,6,.85)}
     Outervision
   </a>
   <nav class="links" id="links">
-    <a href="#studio">Studio</a><a href="#missions">Missions</a><a href="#blog">Blog</a><a href="#gallery">Gallery</a><a href="#videos">Videos</a><a href="#crew">Crew</a><a href="#comms">Comms</a>
+    <a href="#studio">Studio</a><a href="#missions">Missions</a><a href="#portfolio">Portfolio</a><a href="#blog">Blog</a><a href="#gallery">Gallery</a><a href="#videos">Videos</a><a href="#crew">Crew</a><a href="#comms">Comms</a>
   </nav>
   <a class="btn hot" href="#comms">Work with us</a>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
@@ -295,6 +318,13 @@ dialog::backdrop{background:rgba(2,3,6,.85)}
   </div>
 </section>
 
+<section class="band glass" id="work" aria-labelledby="wh" data-g="6">
+  <div class="wrap">
+    <div class="head"><div><h2 id="wh">Selected work</h2><p>Films, campaigns and stories we've already brought to life for brands and artists.</p></div><a class="more" href="#portfolio">Full portfolio →</a></div>
+    <div class="folio" id="homeWork"></div>
+  </div>
+</section>
+
 <section class="band" id="missions" aria-labelledby="mh" data-g="1">
   <div class="wrap">
     <div class="head">
@@ -339,12 +369,12 @@ dialog::backdrop{background:rgba(2,3,6,.85)}
   </div>
 </section>
 
-<section class="band glass" id="founders" aria-labelledby="fh" data-g="6">
+<section class="band glass" id="founders" aria-labelledby="fh" data-g="3">
   <div class="wrap duo">
     <div class="faces" id="faces"></div>
     <div>
       <h2 id="fh">Led by two co-founders</h2>
-      <p id="foundersLine">TajiKyle Wanga and Phanice Wangari founded Outervision and lead it together as co-CEOs.</p>
+      <p id="foundersLine">TajiK and PhanJ founded Outervision and lead it together.</p>
       <a class="more" href="#crew">Meet the crew →</a>
     </div>
   </div>
@@ -385,7 +415,7 @@ dialog::backdrop{background:rgba(2,3,6,.85)}
 <footer>
   <div class="wrap foot">
     <a class="logo" href="#bridge"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="18" ry="7" fill="none" stroke="#bfe9f2" stroke-width="2" transform="rotate(-20 20 20)"/><circle cx="20" cy="20" r="9" fill="#ff5b3a"/><circle cx="23" cy="17" r="3" fill="#05070b"/></svg>Outervision</a>
-    <nav><a href="#studio">Studio</a><a href="#missions">Missions</a><a href="#blog">Blog</a><a href="#gallery">Gallery</a><a href="#videos">Videos</a><a href="#crew">Crew</a><a href="#comms">Comms</a></nav>
+    <nav><a href="#studio">Studio</a><a href="#missions">Missions</a><a href="#portfolio">Portfolio</a><a href="#blog">Blog</a><a href="#gallery">Gallery</a><a href="#videos">Videos</a><a href="#crew">Crew</a><a href="#comms">Comms</a></nav>
     <small>Outervision. See beyond. Create without limits. © 2026</small>
   </div>
 </footer>
@@ -412,7 +442,7 @@ const kinds=['planet','mount','sun','tide','city'];
 const ic={film:'<rect x="6" y="12" width="24" height="20" rx="3"/><path d="M30 19l8-5v16l-8-5z"/><circle cx="13" cy="8" r="4"/><circle cx="23" cy="8" r="4"/>',doc:'<circle cx="22" cy="22" r="14"/><circle cx="22" cy="22" r="5"/><path d="M22 8v6M22 30v6M8 22h6M30 22h6"/>',dir:'<path d="M8 36l10-24 6 14 4-8 8 18z"/><circle cx="32" cy="10" r="3"/>',motion:'<path d="M6 30c8 0 8-16 16-16s8 16 16 16"/><circle cx="22" cy="14" r="3"/><path d="M6 36h32"/>',anim:'<circle cx="16" cy="18" r="8"/><circle cx="28" cy="26" r="8"/><path d="M8 36h28"/>',digital:'<rect x="8" y="6" width="28" height="32" rx="4"/><path d="M14 14h16M14 20h16M14 26h10"/>'};
 
 /* ---------- content (loaded from /content/*.json, edited in /admin) ---------- */
-let site={},missions=[],posts=[],videos=[],log=[],crew=[];
+let site={},missions=[],posts=[],videos=[],log=[],crew=[],work=[];
 
 /* ---------- helpers ---------- */
 const $=id=>document.getElementById(id);
@@ -487,10 +517,15 @@ function drawHome(){
   const shots=[];missions.forEach((m,i)=>shots.push([i,0]));if(missions[1])shots.push([1,Math.min(6,album(1).length-1)]);if(missions[0])shots.push([0,album(0).length-1]);
   $('homeGallery').innerHTML=shots.slice(0,8).map(([a,f])=>{const s=album(a)[f];return `<button class="shot" type="button" data-lb="${a}:${f}" aria-label="View ${esc(s.cap)}">${frameArt(s)}<span class="lbl">${esc(s.cap)}</span></button>`}).join('');
   $('homePosts').innerHTML=posts.length?postCard(posts[0])+`<div class="side">${posts.slice(1,3).map(postCard).join('')}</div>`:'';
+  const wk=work.slice(0,4);
+  $('homeWork').innerHTML=wk.map((w,i)=>workCard(w,i===0)).join('');$('work').hidden=!work.length;
   drawLog();
   $('faces').innerHTML=crew.map(m=>`<a class="art" href="#crew" aria-label="${esc(m.name)}">${portrait(m)}</a>`).join('');
   if(crew.length)$('foundersLine').textContent=crew.map(m=>m.name).join(' and ')+(crew.length>1?' founded Outervision and lead it together.':' leads Outervision.');
 }
+
+const workCard=(w,big)=>`<a class="card${big?' big':''}" href="#work-${slug(w.title)}"><div class="art">${pic(w.cover||vthumb(w),w.title,w.title,w.palette,w.art,big?800:480,big?520:320)}<span class="tag">${esc(w.category)}</span>${w.url?`<span class="mini">${playIcon}</span>`:''}</div><div class="txt"><div class="kind">${esc(w.client)}${w.year?' · '+esc(w.year):''}</div><h3>${esc(w.title)}</h3><p>${esc(w.summary)}</p></div></a>`;
+let workCat='All';
 
 /* ---------- pages ---------- */
 const crumbs=(...c)=>`<nav class="crumbs" aria-label="Breadcrumb"><a href="#bridge">Home</a>${c.map(x=>x[1]?`<span>/</span><a href="#${x[1]}">${esc(x[0])}</a>`:`<span>/</span><span>${esc(x[0])}</span>`).join('')}</nav>`;
@@ -507,6 +542,20 @@ const pages={
     const i=posts.findIndex(p=>slug(p.title)===sl);if(i<0)return null;const p=posts[i],n=posts[(i+1)%posts.length],g=[4,1,2,5,3][i%5];
     return `<section class="band phead" data-g="${g}"><div class="wrap">${crumbs(['Blog','blog'],[p.category])}<div class="meta">${esc(p.category)} · ${longd(p.date)}</div><h1 style="margin-top:10px;font-size:clamp(28px,4.6vw,56px);max-width:22ch">${esc(p.title)}</h1></div></section>
     <section class="band" data-g="${g}" style="padding-top:0"><div class="wrap"><div class="cover">${pic(p.cover,p.title,p.title,p.palette,p.art,1050,450)}</div><article class="article">${p.excerpt?`<p class="lede">${esc(p.excerpt)}</p>`:''}${md(p.body)}</article><div class="next"><a class="more" href="#blog">← All transmissions</a>${posts.length>1?`<a class="more" href="#post-${slug(n.title)}">Next: ${esc(n.title)} →</a>`:''}</div></div></section>`;
+  },
+  portfolio(){
+    const list=work.filter(w=>workCat==='All'||w.category===workCat);
+    return head(6,'Portfolio','Work we have made for brands, artists and organisations: films, campaigns, motion and animation.',crumbs(['Portfolio']))+
+    `<section class="band" data-g="6" style="padding-top:0"><div class="wrap">${chips(['All',...new Set(work.map(w=>w.category))],workCat,'wc')}<div class="folio">${list.map((w,i)=>workCard(w,i===0&&workCat==='All')).join('')}</div><p class="note" style="margin-top:24px" data-t="sample_note">${esc(site.sample_note||'')}</p></div></section>`;
+  },
+  work(sl){
+    const i=work.findIndex(w=>slug(w.title)===sl);if(i<0)return null;const w=work[i],n=work[(i+1)%work.length],g=[6,0,5,2,4,1][i%6];
+    const ph=(w.photos||[]).filter(p=>safe(p.image));
+    return `<section class="band phead" data-g="${g}"><div class="wrap">${crumbs(['Portfolio','portfolio'],[w.title])}<div class="kind">${esc(w.category)}</div><h1 style="margin-top:8px">${esc(w.title)}</h1><p>${esc(w.summary)}</p></div></section>
+    <section class="band" data-g="${g}" style="padding-top:0"><div class="wrap">${w.url&&embedSrc(w.url)?`<button class="reelbox" type="button" data-pv="${i}" aria-label="Play ${esc(w.title)}">${pic(w.cover||vthumb(w),w.title,w.title,w.palette,w.art,1050,590)}<span class="play">${playIcon}</span></button>`:`<div class="cover">${pic(w.cover,w.title,w.title,w.palette,w.art,1050,450)}</div>`}
+    <div class="case"><article class="article">${md(w.body)}</article><aside class="facts"><div><span>Client</span><b>${esc(w.client)}</b></div>${w.year?`<div><span>Year</span><b>${esc(w.year)}</b></div>`:''}<div><span>Category</span><b>${esc(w.category)}</b></div>${(w.services||[]).length?`<div><span>What we did</span><b>${w.services.map(esc).join('<br>')}</b></div>`:''}<div><a class="btn hot" href="#comms">Start a project like this</a></div></aside></div>
+    ${ph.length?`<div class="strip">${ph.map((p,f)=>`<button class="shot" type="button" data-wp="${i}:${f}" aria-label="View ${esc(p.caption||w.title)}"><img src="${esc(safe(p.image))}" alt="${esc(p.caption||w.title)}" loading="lazy"></button>`).join('')}</div>`:''}
+    <div class="next" style="max-width:none"><a class="more" href="#portfolio">← All work</a>${work.length>1?`<a class="more" href="#work-${slug(n.title)}">Next: ${esc(n.title)} →</a>`:''}</div></div></section>`;
   },
   gallery(){
     return head(3,'Gallery','Photo albums from every mission: key art, location scouts, set builds and final frames.',crumbs(['Gallery']))+
@@ -528,7 +577,8 @@ const pages={
   }
 };
 function pageFor(h){
-  if(h==='blog'||h==='gallery'||h==='videos'||h==='crew')return pages[h]();
+  if(['blog','gallery','videos','crew','portfolio'].includes(h))return pages[h]();
+  if(h.startsWith('work-'))return pages.work(h.slice(5));
   if(h.startsWith('post-'))return pages.post(h.slice(5));
   if(h.startsWith('album-'))return pages.album(h.slice(6));
   return null;
@@ -536,22 +586,23 @@ function pageFor(h){
 const navLinks=[...$('links').querySelectorAll('a')];
 const setOn=key=>navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+key));
 let pageKey='';
-function route(){
-  const h=decodeURIComponent(location.hash.slice(1));
+function route(first){
+  const h=decodeURIComponent(location.hash.slice(1)),fromPage=!!pageKey;
   const html=pageFor(h);
   if(html){
     $('home').hidden=true;$('page').hidden=false;$('page').innerHTML=html;pageKey=h;
     window.scrollTo({top:0,behavior:'instant'});
-    setOn(h.startsWith('post-')?'blog':h.startsWith('album-')?'gallery':h);
+    setOn(h.startsWith('post-')?'blog':h.startsWith('album-')?'gallery':h.startsWith('work-')?'portfolio':h);
   }else{
     pageKey='';$('page').hidden=true;$('page').innerHTML='';$('home').hidden=false;setOn('');
     const el=h&&document.getElementById(h);
-    if(el)el.scrollIntoView({behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'});
+    if(el&&fromPage&&!first&&!still){window.scrollTo({top:0,behavior:'instant'});collect();requestAnimationFrame(()=>jumpTo(el))}
+    else if(el)el.scrollIntoView({behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'});
   }
   collect();
 }
 function rerender(){const y=scrollY;$('page').innerHTML=pageFor(pageKey);window.scrollTo({top:y,behavior:'instant'});collect()}
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>route());
 
 /* ---------- interactions ---------- */
 const dlg=$('dlg'),dc=$('dc');let lb=null;
@@ -567,7 +618,7 @@ function playVid(i){
 }
 function openMission(i){const m=missions[i];show(`<div class="dv">${pic(m.cover,m.title,m.title,m.palette,m.art,800,450)}</div><div class="db"><div class="kind">${esc(m.kind)} · ${esc(m.stage)}</div><h2 style="font-size:clamp(22px,3vw,32px)">${esc(m.title)}</h2><p>${esc(m.description)}</p><div class="cta" style="margin-top:8px"><a class="btn hot" href="#album-${slug(m.title)}" data-close>View the gallery</a><a class="btn" href="#comms" data-close>Ask about this project</a></div></div>`)}
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-s],[data-k],[data-m],[data-r],[data-v],[data-lb],[data-step],[data-close],[data-bc],[data-vc]');if(!t)return;
+  const t=e.target.closest('[data-s],[data-k],[data-m],[data-r],[data-v],[data-lb],[data-step],[data-close],[data-bc],[data-vc],[data-wc],[data-pv],[data-wp]');if(!t)return;
   const d=t.dataset;
   if(d.s!==undefined){stage=d.s;drawSlate()}
   else if(d.k!==undefined){lk=d.k;drawLog()}
@@ -579,6 +630,9 @@ document.addEventListener('click',e=>{
   else if(d.close!==undefined)close();
   else if(d.bc!==undefined){blogCat=d.bc;rerender()}
   else if(d.vc!==undefined){vidCat=d.vc;rerender()}
+  else if(d.wc!==undefined){workCat=d.wc;rerender()}
+  else if(d.pv!==undefined){const w=work[+d.pv];t.outerHTML=`<div class="reelbox"><iframe src="${esc(embedSrc(w.url))}" title="${esc(w.title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>`}
+  else if(d.wp!==undefined){const [a,f]=d.wp.split(':').map(Number),p=work[a].photos.filter(x=>safe(x.image))[f];show(`<div class="dv"><img src="${esc(safe(p.image))}" alt="${esc(p.caption||work[a].title)}"></div><div class="db"><h3>${esc(p.caption||work[a].title)}</h3></div>`)}
 });
 document.addEventListener('keydown',e=>{if(lb&&dlg.open&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const n=album(lb.a).length;lb.f=(lb.f+(e.key==='ArrowRight'?1:-1)+n)%n;drawLb()}});
 const burger=$('burger'),links=$('links');
@@ -630,6 +684,33 @@ const sro=new ResizeObserver(size);sro.observe(cv);
 const hio=new IntersectionObserver(es=>{heroOn=es[0].isIntersecting});hio.observe($('bridge'));
 $('warp').addEventListener('click',()=>{const on=target<2;target=on?14:.6;$('warp').textContent=on?'Drop out of warp':'Engage warp';$('drive').textContent=on?'Warp':'Cruise'});
 
+/* ---------- warp jump: in-page links fly to their section ---------- */
+let jumping=null,vel=0,lastY=0;
+const ease=t=>t<.5?4*t**3:1-((-2*t+2)**3)/2;
+function arrive(el){el.classList.remove('arrive');void el.offsetWidth;el.classList.add('arrive');setTimeout(()=>el.classList.remove('arrive'),1300)}
+function jumpTo(el){
+  const top=Math.max(0,el.getBoundingClientRect().top+scrollY-(el.id==='bridge'?0:64));
+  if(jumping){cancelAnimationFrame(jumping.raf);jumping=null}
+  if(still){window.scrollTo({top,behavior:'instant'});arrive(el);return}
+  const y0=scrollY,d=top-y0,dur=Math.min(1900,Math.max(900,650+Math.abs(d)*.16)),t0=performance.now();
+  const label=(el.querySelector('h1,h2')||{}).textContent||'';
+  $('gname').textContent='Jumping to '+label;document.body.classList.add('jumping');
+  if(heroOn)target=14;
+  const end=()=>{jumping=null;document.body.classList.remove('jumping');target=$('warp').textContent.startsWith('Drop')?14:.6;lastName='';arrive(el)};
+  const step=now=>{const p=Math.min(1,(now-t0)/dur);window.scrollTo(0,y0+d*ease(p));if(p<1)jumping.raf=requestAnimationFrame(step);else end()};
+  jumping={raf:requestAnimationFrame(step),end};
+}
+const stopJump=()=>{if(jumping){cancelAnimationFrame(jumping.raf);jumping.end()}};
+addEventListener('wheel',stopJump,{passive:true});addEventListener('touchstart',stopJump,{passive:true});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const id=a.getAttribute('href').slice(1),el=id&&document.getElementById(id);
+  if(!el||$('home').hidden||!$('home').contains(el))return;
+  e.preventDefault();
+  if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+  jumpTo(el);
+});
+
 /* ---------- galaxy voyage ---------- */
 const cos=$('cosmos'),gx=cos.getContext('2d');
 let CW=0,CH=0,secs=[],sprites={},field=[],shoot=null,lastName='';
@@ -665,7 +746,10 @@ function collect(){secs=[...document.querySelectorAll('main:not([hidden]) [data-
 function voyage(t){
   gx.fillStyle='#05070b';gx.fillRect(0,0,CW,CH);
   const sy=scrollY,ts=still?0:t/1000;
-  for(const s of field){const sp=[.08,.18,.35][s.l];const y=((s.y-sy*sp)%(CH*2)+CH*2)%(CH*2)-CH*.5;if(y<-5||y>CH+5)continue;const tw=still?.8:.55+.45*Math.sin(ts*(1+s.l)+s.ph);gx.fillStyle=`rgba(238,242,244,${tw*(.35+s.l*.25)})`;gx.fillRect(s.x,y,s.s+s.l*.4,s.s+s.l*.4)}
+  vel=still?0:vel*.6+(sy-lastY)*.4;lastY=sy;
+  for(const s of field){const sp=[.08,.18,.35][s.l];const y=((s.y-sy*sp)%(CH*2)+CH*2)%(CH*2)-CH*.5;if(y<-5||y>CH+5)continue;const tw=still?.8:.55+.45*Math.sin(ts*(1+s.l)+s.ph),al=tw*(.35+s.l*.25),sz=s.s+s.l*.4,L=Math.min(180,Math.abs(vel)*sp*6);
+    if(L>3){gx.strokeStyle=`rgba(191,233,242,${Math.min(1,al*1.4)})`;gx.lineWidth=sz;gx.beginPath();gx.moveTo(s.x,y);gx.lineTo(s.x,y+Math.sign(vel)*L);gx.stroke()}
+    else{gx.fillStyle=`rgba(238,242,244,${al})`;gx.fillRect(s.x,y,sz,sz)}}
   let best=null,bw=0;const seen=new Map();
   for(let k=0;k<secs.length;k++){
     const {el,g}=secs[k];if(g<0)continue;const b=el.getBoundingClientRect();if(b.bottom<-CH||b.top>CH*2)continue;
@@ -683,7 +767,7 @@ function voyage(t){
   }
   $('pill').style.opacity=heroOn&&!$('home').hidden?0:1;
   const name=best===null?'Home port':galaxies[best].n;
-  if(name!==lastName){lastName=name;$('gname').textContent=name;const col=best===null?'#ff5b3a':galaxies[best].a;$('dot').style.background=col;$('dot').style.boxShadow='0 0 12px '+col}
+  if(!jumping&&name!==lastName){lastName=name;$('gname').textContent=name;const col=best===null?'#ff5b3a':galaxies[best].a;$('dot').style.background=col;$('dot').style.boxShadow='0 0 12px '+col}
 }
 function loop(t){if(heroOn&&!$('home').hidden&&!still)sky(false);voyage(t);if(!still)requestAnimationFrame(loop)}
 addEventListener('resize',sizeCosmos);
@@ -693,10 +777,10 @@ sizeCosmos();requestAnimationFrame(loop);
 /* ---------- load content, then draw ---------- */
 const byDate=(a,b)=>String(b.date||'').localeCompare(String(a.date||''));
 const get=n=>fetch(`content/${n}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(n);return r.json()});
-Promise.all(['site','missions','posts','videos','log','crew'].map(get)).then(([s,m,p,v,l,c])=>{
-  site=s||{};missions=m.items||[];posts=(p.items||[]).slice().sort(byDate);videos=v.items||[];log=(l.items||[]).slice().sort(byDate);crew=c.items||[];
-  drawHome();route();
-}).catch(()=>{$('slate').innerHTML='<p style="color:var(--dim)">The studio content could not be loaded. Please refresh the page.</p>';route()});
+Promise.all(['site','missions','posts','videos','log','crew','portfolio'].map(n=>get(n).catch(()=>({items:[]})))).then(([s,m,p,v,l,c,w])=>{
+  site=s||{};missions=m.items||[];posts=(p.items||[]).slice().sort(byDate);videos=v.items||[];log=(l.items||[]).slice().sort(byDate);crew=c.items||[];work=w.items||[];
+  drawHome();route(true);
+}).catch(()=>{$('slate').innerHTML='<p style="color:var(--dim)">The studio content could not be loaded. Please refresh the page.</p>';route(true)});
 }
 </script>
 </body>

@@ -31,7 +31,7 @@ Already done: the dashboard is set up for the repository `outervisionstudio/oute
 1. Go to **netlify.com** and click **Sign up**, then choose **Sign up with GitHub**.
 2. Click **Add new site**, then **Import an existing project**, then **GitHub**.
 3. Choose the `outervision` repository.
-4. Leave every setting empty (there is no build command) and click **Deploy**.
+4. Under **Base directory**, type `outervision` (the site's files live in that folder of the repository). Leave everything else empty, then click **Deploy**.
 5. After a minute you get a web address like `something-random.netlify.app`. Open it: that's your live site.
 6. Under **Site configuration → General → Site details → Change site name**, you can rename it, e.g. `outervision.netlify.app`.
 
@@ -70,6 +70,7 @@ This connects the dashboard to GitHub so it can save your changes.
 3. You'll see **Studio** with these sections:
    - **Blog posts**: click **Add post** to write a new one. New posts go to the top.
    - **Projects and photo albums**: edit projects and upload photos into each project's album.
+   - **Portfolio (past work)**: add finished work for clients, with a film link, photos and the story behind it.
    - **Videos**: add a video by pasting its YouTube or Vimeo link. The first video is the big one on the home page.
    - **Ship's log**: news, casting calls, job openings, events.
    - **Crew**: names, bios and portraits.
@@ -85,7 +86,7 @@ This connects the dashboard to GitHub so it can save your changes.
 3. Netlify sets up the padlock (HTTPS) automatically.
 4. Go back to your GitHub OAuth app (Step 5a) and change the **Homepage URL** to your new domain.
 
-## Adding team members (e.g. Phanice)
+## Adding team members (e.g. PhanJ)
 
 1. They create a free GitHub account.
 2. In your GitHub repository: **Settings → Collaborators → Add people**, enter their username.

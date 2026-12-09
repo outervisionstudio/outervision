@@ -1,3 +1,7 @@
+# Netlify settings. Base directory in Netlify: outervision
+[build]
+  publish = "."
+
 # Content files change whenever you publish from /admin, so browsers always re-check them.
 [[headers]]
   for = "/content/*"
