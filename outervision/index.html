@@ -248,17 +248,19 @@ dialog::backdrop{background:rgba(2,3,6,.85)}
 </style>
 </head>
 <body>
-<div class="intro" id="intro" hidden aria-label="Outervision logo intro"><video id="iv" muted playsinline preload="auto"></video><div class="ctl"><button class="btn" id="isnd" type="button">Sound on</button><button class="btn" id="iskip" type="button">Skip intro</button></div></div>
+<div class="intro" id="intro" hidden aria-label="Outervision logo intro"><video id="iv" playsinline preload="auto"></video></div>
 <script>
 {const o=document.getElementById('intro'),v=document.getElementById('iv');let seen=false;try{seen=sessionStorage.getItem('ov-intro')==='1'}catch(e){}
 if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  o.hidden=false;document.documentElement.style.overflow='hidden';
  v.src=matchMedia('(max-aspect-ratio: 4/5)').matches?'assets/intro-vertical.mp4':'assets/intro.mp4';
  let done=false;const end=()=>{if(done)return;done=true;try{sessionStorage.setItem('ov-intro','1')}catch(e){}o.classList.add('out');document.documentElement.style.overflow='';setTimeout(()=>o.remove(),800)};
- v.addEventListener('ended',end);v.addEventListener('error',end);document.getElementById('iskip').addEventListener('click',end);
- document.getElementById('isnd').addEventListener('click',e=>{v.muted=false;v.currentTime=0;v.play().catch(()=>{});e.currentTarget.remove()});
- addEventListener('keydown',e=>{if(e.key==='Escape')end()});
- const p=v.play();if(p&&p.catch)p.catch(end);setTimeout(()=>{if(v.currentTime===0)end()},3000);setTimeout(end,16000);
+ v.addEventListener('ended',end);v.addEventListener('error',end);
+ /* Browsers may block sound until the visitor interacts: then play muted and switch the sound on at the first touch, click or key press. */
+ const unmute=()=>{v.muted=false;['pointerdown','keydown','touchstart'].forEach(t=>removeEventListener(t,unmute,true))};
+ v.muted=false;
+ v.play().catch(()=>{v.muted=true;['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,unmute,true));v.play().catch(end)});
+ setTimeout(()=>{if(v.currentTime===0)end()},3000);setTimeout(end,16000);
 }else o.remove()}
 </script>
 <canvas id="cosmos" aria-hidden="true"></canvas>
