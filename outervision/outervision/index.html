@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outervision</title>
+<meta name="claude:search" content="A cinematic multi-page website for Outervision, a creative studio for film, documentary, creative direction, motion graphics, animation and digital content. Visitors start in a starship cockpit, then scroll through a sequence of different galaxies while browsing projects, a blog with full articles, photo galleries per project, a portfolio of past work with case studies, a video library, the co-founders page and a contact form. Dark space theme with coral and ice-blue accents, like a sci-fi movie studio homepage.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a bold studio launch, cinematic and confident
+   IDEA a starship voyage; the cockpit is home port and every section or page is a different galaxy you fly through
+   PICTURE cockpit window on a ringed coral planet, then a fixed deep-space canvas where spiral, nebula, cluster and ring galaxies drift past as you scroll
+   COLOUR hull black #05070b, coral #ff5b3a as the signal colour, ice #bfe9f2 for instruments; each galaxy brings its own two colours
+   TYPE Michroma (wide hull lettering) for display + Sora for text
+   LAYOUT laptop: full-bleed cockpit then wide sections over space; pages open with a title band; phone: everything stacks, galaxy name pill bottom-left */
+:root{color-scheme:dark;--bg:#05070b;--panel:#0c1218;--glass:rgba(10,15,20,.62);--line:#1d2a33;--ink:#eef2f4;--dim:#a3b1ba;--ice:#bfe9f2;--coral:#ff5b3a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sora,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:Michroma,Sora,sans-serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,46px)}
+h3{font-size:18px;line-height:1.25}
+p{margin:0}
+#cosmos{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.band{padding-block:clamp(56px,7vw,110px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ice);background:transparent;color:var(--ink);font:600 15px Sora,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--ice);color:var(--bg)}
+.btn.hot{background:var(--coral);border-color:var(--coral);color:#140503}
+.btn.hot:hover{background:#ff7a5e}
+.more{display:inline-flex;align-items:center;min-height:44px;color:var(--ice);font-weight:600;text-decoration:none}
+.more:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:12px max(4vw,16px);background:rgba(5,7,11,.72);backdrop-filter:blur(12px);border-bottom:1px solid rgba(29,42,51,.7)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:15px Michroma,sans-serif}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.links a{padding:10px 12px;border-radius:8px;text-decoration:none;font-size:14px;color:var(--dim)}
+.links a:hover,.links a.on{color:var(--ink);background:var(--panel)}
+.nav .btn{min-height:40px;font-size:14px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+/* galaxy pill */
+.pill{position:fixed;left:max(2vw,12px);bottom:max(2vw,12px);z-index:15;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:999px;background:rgba(5,7,11,.75);border:1px solid var(--line);font-size:13px;color:var(--dim);pointer-events:none;transition:opacity .4s}
+.pill i{width:14px;height:14px;border-radius:50%;background:var(--coral);box-shadow:0 0 12px var(--coral)}
+.pill b{color:var(--ink);font-weight:600}
+/* hero */
+.hero{position:relative;min-height:max(640px,min(100svh,940px));display:grid;align-items:end;overflow:hidden;isolation:isolate;background:var(--bg)}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+.planet{position:absolute;z-index:-2;width:min(78vw,940px);aspect-ratio:1;right:-14vw;top:8%}
+.frame{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end;padding:120px max(7vw,24px) max(9vh,72px)}
+.hero h1{font-size:clamp(30px,8.2vw,108px);line-height:1;letter-spacing:-.02em}
+.hero h1,.hero p{text-shadow:0 2px 20px rgba(0,0,0,.85)}
+.hero p{margin-top:14px;max-width:38ch;font-size:clamp(17px,1.6vw,20px);color:#dfe7ea}
+.hero .motto{margin-top:18px;font:clamp(16px,1.7vw,22px)/1.3 Michroma,Sora,sans-serif;color:var(--coral)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hud{justify-self:end;width:min(100%,320px);border:1px solid rgba(191,233,242,.35);border-radius:14px;padding:16px 18px;background:rgba(5,7,11,.55);backdrop-filter:blur(6px);font-size:14px}
+.hud div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(191,233,242,.15)}
+.hud div:last-of-type{border:0}
+.hud span{color:var(--dim)}
+.hud b{font-weight:600;color:var(--ice);white-space:nowrap}
+.hud button{margin-top:10px;width:100%;justify-content:center}
+/* bands */
+.coral{background:var(--coral);color:#170604}
+.coral h2{font-size:clamp(26px,3.6vw,44px);max-width:24ch}
+.tenets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:48px;border-top:2px solid #170604;padding-top:28px}
+.tenets h3{margin-bottom:10px}
+.glass{background:var(--glass)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:36px}
+.head p{color:var(--dim);max-width:52ch;margin-top:12px}
+.note{font-size:13px;color:var(--dim);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--dim);font:600 14px Sora,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ice);border-color:var(--ice);color:var(--bg)}
+/* studio */
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.studio>div p{color:var(--dim);margin-top:16px;max-width:52ch}
+.studio .btn{margin-top:28px}
+.services{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.services li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:18px;border-radius:14px;background:rgba(5,7,11,.8);border:1px solid var(--line)}
+.services svg{width:44px;height:44px}
+.services b{display:block;font-weight:600;font-size:16px;line-height:1.3}
+.services span{display:block;color:var(--dim);font-size:14px;margin-top:4px}
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:transform .25s,border-color .25s;text-decoration:none}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--ice)}
+.card:focus-visible{outline:2px solid var(--ice)}
+.art{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000}
+.art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tag{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:999px;background:rgba(5,7,11,.7);font-size:13px;color:var(--ice)}
+.card .txt{padding:18px 18px 22px}
+.kind{font-size:13px;color:var(--coral);margin-bottom:6px}
+.card p{color:var(--dim);font-size:15px;margin-top:8px}
+.mini{position:absolute;left:50%;top:50%;translate:-50% -50%;width:58px;height:58px;border-radius:50%;background:var(--coral);display:grid;place-items:center;box-shadow:0 0 0 9px rgba(255,91,58,.25)}
+.mini svg{position:static;width:22px;height:22px;margin-left:4px}
+/* hangar */
+.screens{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px}
+.feature{all:unset;box-sizing:border-box;cursor:pointer;position:relative;border-radius:18px;overflow:hidden;min-height:380px;border:1px solid var(--line)}
+.feature svg.sc{position:absolute;inset:0;width:100%;height:100%}
+.feature .cap{position:absolute;left:0;right:0;bottom:0;padding:26px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.feature .cap h3{font-size:clamp(18px,2.2vw,26px)}
+.feature .cap span{color:var(--dim);font-size:14px}
+.play{position:absolute;left:50%;top:44%;translate:-50% -50%;width:84px;height:84px;border-radius:50%;background:var(--coral);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(255,91,58,.25)}
+.play svg{width:30px;margin-left:6px}
+.reels{display:flex;flex-direction:column;gap:12px}
+.reel{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;padding:10px;border-radius:14px;border:1px solid var(--line);background:rgba(5,7,11,.85)}
+.reel:hover,.reel:focus-visible{border-color:var(--ice)}
+.reel .art{aspect-ratio:16/10;border-radius:8px}
+.reel b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.reel span{font-size:13px;color:var(--dim)}
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:14px}
+.shot{all:unset;box-sizing:border-box;cursor:zoom-in;position:relative;border-radius:12px;overflow:hidden}
+.shot svg{position:absolute;inset:0;width:100%;height:100%}
+.gallery .shot:nth-child(8n+1){grid-column:span 2;grid-row:span 2}
+.gallery .shot:nth-child(8n+6){grid-column:span 2}
+.lbl{position:absolute;left:10px;bottom:10px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.6);font-size:13px}
+.shot:focus-visible{outline:2px solid var(--ice)}
+/* posts */
+.posts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+.post{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line);text-decoration:none;transition:border-color .25s}
+.post:hover{border-color:var(--ice)}
+.post .art{aspect-ratio:auto;flex:1;min-height:170px}
+.post .txt{padding:20px 22px 24px}
+.meta{font-size:13px;color:var(--dim)}
+.post h3{margin:8px 0}
+.post p{color:var(--dim);font-size:15px}
+.side{display:grid;gap:22px}
+.side .post{flex-direction:row}
+.side .post .art{flex:0 0 38%;min-height:0}
+/* log */
+.entries{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.entries li{display:grid;grid-template-columns:150px 120px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.entries .d{font:22px Michroma,sans-serif;color:var(--ice);white-space:nowrap}
+.entries .d small{display:block;font:13px Sora,sans-serif;color:var(--dim)}
+.entries .k{font-size:13px;font-weight:600;color:var(--coral)}
+.entries b{font-weight:600}
+.entries p{color:var(--dim);font-size:15px;margin-top:4px}
+/* crew */
+.crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.member{border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.member .art{aspect-ratio:5/4}
+.member .txt{padding:24px 26px 28px}
+.member h3{font-size:clamp(20px,2.4vw,28px)}
+.member .role{color:var(--coral);font-weight:600;margin-top:8px}
+.member p{color:var(--dim);margin-top:12px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.duo .faces{display:flex;gap:16px}
+.duo .faces .art{flex:1;aspect-ratio:1;border-radius:50%;border:2px solid var(--line)}
+.duo p{color:var(--dim);margin-top:14px}
+/* pages */
+.phead{padding-top:clamp(120px,14vw,170px);padding-bottom:clamp(28px,4vw,48px)}
+.phead h1{font-size:clamp(34px,6vw,72px)}
+.phead p{color:var(--dim);max-width:56ch;margin-top:16px;font-size:18px}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--ice);text-decoration:none}
+.cover{position:relative;aspect-ratio:21/9;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.article{max-width:720px;margin:0 auto;padding:36px 0 10px}
+.article p{font-size:18px;line-height:1.75;margin-top:22px;color:#d7e0e4}
+.article .lede{font-size:21px;color:var(--ink)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;max-width:720px;margin:40px auto 0;padding-top:24px;border-top:1px solid var(--line)}
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;gap:14px}
+.frames .shot:nth-child(5n+1){grid-column:span 2;grid-row:span 2}
+.count{font-size:14px;color:var(--ice);margin-top:6px}
+/* portfolio */
+.folio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.folio .card.big{grid-column:span 2;grid-row:span 2}
+.folio .card.big .art{aspect-ratio:auto;flex:1;min-height:300px}
+.folio .card.big h3{font-size:clamp(20px,2.4vw,30px)}
+.client{font-size:14px;color:var(--ice);margin-top:6px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);align-items:start;margin-top:36px}
+.case .article{padding:0;margin:0;max-width:none}
+.facts{display:grid;gap:0;padding:6px 22px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.facts div{padding:14px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border:0}
+.facts span{display:block;font-size:13px;color:var(--dim)}
+.facts b{font-weight:600}
+.reelbox{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000}
+.reelbox svg,.reelbox img,.reelbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:200px;gap:14px;margin-top:36px}
+/* warp jump: arrival scan */
+.arrive{position:relative}
+.arrive::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--ice),var(--coral),var(--ice),transparent);box-shadow:0 0 24px var(--ice);animation:scan 1.1s cubic-bezier(.2,.7,.2,1) forwards;pointer-events:none;z-index:5}
+.arrive h2{animation:lock 1s ease-out}
+@keyframes scan{0%{top:0;opacity:1}85%{opacity:.9}100%{top:100%;opacity:0}}
+@keyframes lock{0%{opacity:.2;letter-spacing:.12em;filter:blur(4px)}100%{opacity:1;letter-spacing:-.01em;filter:none}}
+.jumping .pill{border-color:var(--ice)}
+/* comms */
+.comms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+.comms .lead{color:var(--dim);margin-top:14px}
+.channels{margin-top:28px;display:grid;gap:12px}
+.channels div{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.channels span{display:block;font-size:13px;color:var(--dim)}
+form{display:grid;gap:16px;padding:clamp(20px,3vw,32px);border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:14px;color:var(--dim)}
+input,select,textarea{font:16px Sora,sans-serif;color:var(--ink);background:var(--bg);border:1px solid #2c3d48;border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ice);outline-offset:1px}
+.ok{display:none;padding:14px 16px;border-radius:10px;background:rgba(191,233,242,.14);color:var(--ice);font-size:15px}
+.ok.show{display:block}
+.err{color:#ff8f78;font-size:14px;min-height:1em}
+footer{border-top:1px solid var(--line);padding:40px max(5vw,16px) 80px;background:rgba(5,7,11,.85)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+.foot nav{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--dim)}
+.foot nav a{text-decoration:none}
+.foot small{color:var(--dim);font-size:13px}
+/* dialog */
+dialog{width:min(980px,94vw);max-height:92svh;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(2,3,6,.85)}
+.dv{position:relative;aspect-ratio:16/9;background:#000}
+.dv svg{position:absolute;inset:0;width:100%;height:100%}
+.db{padding:22px 26px 26px;display:grid;gap:10px}
+.db p{color:var(--dim)}
+.dbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.x{position:absolute;right:12px;top:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:22px;cursor:pointer}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--ice);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.arrows button:hover{background:var(--ice);color:var(--bg)}
+.art img,.dv img,.cover img,.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.dv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.article h2,.article h3{margin-top:36px}
+.article ul,.article ol{font-size:18px;line-height:1.75;color:#d7e0e4}
+.article a{color:var(--ice)}
+.article img{max-width:100%;border-radius:12px;margin-top:22px}
+.article blockquote{margin:28px 0;padding-left:20px;border-left:3px solid var(--coral);font-size:20px}
+.hp{position:absolute;left:-9999px}
+@media(max-width:1100px){.links{display:none}.nav .btn{display:none}.burger{display:block}.links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:12px 16px 18px;background:var(--bg);border-bottom:1px solid var(--line)}.links.open a{padding:14px 12px;font-size:16px}}
+@media(max-width:980px){.grid3,.folio{grid-template-columns:repeat(2,minmax(0,1fr))}.case{grid-template-columns:minmax(0,1fr)}.gallery,.frames{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-in{grid-template-columns:minmax(0,1fr);padding-top:calc(60vw + 60px)}.hud{justify-self:start}.planet{width:72vw;right:-16vw;top:60px}}
+@media(max-width:760px){.screens,.posts,.comms,.studio,.crew,.duo{grid-template-columns:minmax(0,1fr)}.entries li{grid-template-columns:minmax(0,1fr);gap:4px}.tenets{grid-template-columns:minmax(0,1fr)}.cover{aspect-ratio:16/10}}
+@media(max-width:600px){.services,.grid3,.folio,.strip{grid-template-columns:minmax(0,1fr)}.folio .card.big{grid-column:auto;grid-row:auto}.gallery,.frames{grid-auto-rows:150px}.row{grid-template-columns:minmax(0,1fr)}.side .post{flex-direction:column}.side .post .art{flex:none;aspect-ratio:16/9}.feature{min-height:260px}.reel{grid-template-columns:96px minmax(0,1fr)}.article p{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.arrive::after,.arrive h2{animation:none}.card,.btn,.pill{transition:none}}
+/* opening logo intro */
+.intro{position:fixed;inset:0;z-index:60;background:#05070b;transition:opacity .7s ease}
+.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.intro.out{opacity:0;pointer-events:none}
+.intro .ctl{position:absolute;right:max(3vw,16px);bottom:max(3vw,16px);display:flex;flex-wrap:wrap;gap:10px}
+.intro .btn{background:rgba(5,7,11,.55)}
+</style>
+</head>
+<body>
+<div class="intro" id="intro" hidden aria-label="Outervision logo intro"><video id="iv" muted playsinline preload="auto"></video><div class="ctl"><button class="btn" id="isnd" type="button">Sound on</button><button class="btn" id="iskip" type="button">Skip intro</button></div></div>
+<script>
+{const o=document.getElementById('intro'),v=document.getElementById('iv');let seen=false;try{seen=sessionStorage.getItem('ov-intro')==='1'}catch(e){}
+if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ o.hidden=false;document.documentElement.style.overflow='hidden';
+ v.src=matchMedia('(max-aspect-ratio: 4/5)').matches?'assets/intro-vertical.mp4':'assets/intro.mp4';
+ let done=false;const end=()=>{if(done)return;done=true;try{sessionStorage.setItem('ov-intro','1')}catch(e){}o.classList.add('out');document.documentElement.style.overflow='';setTimeout(()=>o.remove(),800)};
+ v.addEventListener('ended',end);v.addEventListener('error',end);document.getElementById('iskip').addEventListener('click',end);
+ document.getElementById('isnd').addEventListener('click',e=>{v.muted=false;v.currentTime=0;v.play().catch(()=>{});e.currentTarget.remove()});
+ addEventListener('keydown',e=>{if(e.key==='Escape')end()});
+ const p=v.play();if(p&&p.catch)p.catch(end);setTimeout(()=>{if(v.currentTime===0)end()},3000);setTimeout(end,16000);
+}else o.remove()}
+</script>
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<header class="nav">
+  <a class="logo" href="#bridge" aria-label="Outervision home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="18" ry="7" fill="none" stroke="#bfe9f2" stroke-width="2" transform="rotate(-20 20 20)"/><circle cx="20" cy="20" r="9" fill="#ff5b3a"/><circle cx="23" cy="17" r="3" fill="#05070b"/></svg>
+    OUTERVISION
+  </a>
+  <nav class="links" id="links">
+    <a href="#studio">Studio</a><a href="#missions">Missions</a><a href="#portfolio">Portfolio</a><a href="#blog">Blog</a><a href="#gallery">Gallery</a><a href="#videos">Videos</a><a href="#crew">Crew</a><a href="#comms">Comms</a>
+  </nav>
+  <a class="btn hot" href="#comms">Work with us</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+</header>
+<div class="pill" id="pill" aria-live="polite"><i id="dot"></i><span>Passing through <b id="gname">Home port</b></span></div>
+
+<main id="home">
+<section class="hero" id="bridge" data-g="-1">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <svg class="planet" viewBox="0 0 600 600" aria-hidden="true">
+    <defs>
+      <radialGradient id="pg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffb199"/><stop offset=".35" stop-color="#ff5b3a"/><stop offset=".75" stop-color="#8a1d0c"/><stop offset="1" stop-color="#2a0703"/></radialGradient>
+      <radialGradient id="glow" r=".5"><stop offset=".6" stop-color="#ff5b3a" stop-opacity=".35"/><stop offset="1" stop-color="#ff5b3a" stop-opacity="0"/></radialGradient>
+      <clipPath id="pc"><circle cx="300" cy="300" r="190"/></clipPath>
+      <clipPath id="front"><rect x="0" y="300" width="600" height="300"/></clipPath>
+    </defs>
+    <circle cx="300" cy="300" r="290" fill="url(#glow)"/>
+    <g transform="rotate(-18 300 300)"><ellipse cx="300" cy="300" rx="285" ry="62" fill="none" stroke="#bfe9f2" stroke-opacity=".35" stroke-width="14"/><ellipse cx="300" cy="300" rx="250" ry="52" fill="none" stroke="#bfe9f2" stroke-opacity=".18" stroke-width="6"/></g>
+    <circle cx="300" cy="300" r="190" fill="url(#pg)"/>
+    <g clip-path="url(#pc)" opacity=".28"><path d="M90 250 Q300 210 510 260" stroke="#2a0703" stroke-width="18" fill="none"/><path d="M90 320 Q300 290 510 335" stroke="#ffd3c4" stroke-width="8" fill="none"/><path d="M90 380 Q300 360 510 400" stroke="#2a0703" stroke-width="26" fill="none"/><circle cx="420" cy="430" r="190" fill="#05070b" opacity=".9"/></g>
+    <g transform="rotate(-18 300 300)" clip-path="url(#front)"><ellipse cx="300" cy="300" rx="285" ry="62" fill="none" stroke="#bfe9f2" stroke-opacity=".75" stroke-width="14"/><ellipse cx="300" cy="300" rx="250" ry="52" fill="none" stroke="#bfe9f2" stroke-opacity=".4" stroke-width="6"/></g>
+  </svg>
+  <svg class="frame" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121b22"/><stop offset="1" stop-color="#030406"/></linearGradient></defs>
+    <path fill="url(#hull)" fill-rule="evenodd" d="M0 0H1600V900H0Z M150 92 H1450 L1560 190 V760 L1470 868 H130 L40 760 V190Z"/>
+    <path fill="none" stroke="#bfe9f2" stroke-opacity=".45" stroke-width="1.5" vector-effect="non-scaling-stroke" d="M150 92 H1450 L1560 190 V760 L1470 868 H130 L40 760 V190Z"/>
+    <path fill="none" stroke="#ff5b3a" stroke-width="2" vector-effect="non-scaling-stroke" d="M700 92 H900"/>
+  </svg>
+  <div class="hero-in">
+    <div>
+      <h1>Outervision</h1>
+      <p class="motto" data-t="tagline">See beyond. Create without limits.</p>
+      <p data-t="intro">A forward-thinking creative studio that transforms ideas into powerful visual experiences.</p>
+      <div class="cta"><a class="btn hot" href="#studio">Begin the voyage</a><a class="btn" href="#videos">Watch the reel</a></div>
+    </div>
+    <div class="hud" aria-label="Ship readout">
+      <div><span>Ship time</span><b id="clock">--:--</b></div>
+      <div><span>Heading</span><b>Beyond the ordinary</b></div>
+      <div><span>Galaxies ahead</span><b id="gcount">7</b></div>
+      <div><span>Hyperdrive</span><b id="drive">Cruise</b></div>
+      <button class="btn" id="warp" type="button">Engage warp</button>
+    </div>
+  </div>
+</section>
+
+<section class="band coral" aria-labelledby="why" data-g="-1">
+  <div class="wrap">
+    <h2 id="why" data-t="statement">We don't just create content. We create experiences, shape perspectives and make ideas unforgettable.</h2>
+    <div class="tenets">
+      <div><h3>Our philosophy</h3><p data-t="philosophy">Seeing beyond the ordinary.</p></div>
+      <div><h3>Our approach</h3><p data-t="approach">Creativity without limits. Storytelling without boundaries.</p></div>
+      <div><h3>Our promise</h3><p data-t="promise">Turning extraordinary ideas into extraordinary visual experiences.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="studio" aria-labelledby="sh" data-g="0">
+  <div class="wrap studio">
+    <div>
+      <h2 id="sh" data-t="studio_title">Every brand has a story worth telling</h2>
+      <div id="studioText"><p>We go beyond traditional video production, combining creativity, technology and storytelling to help brands communicate their vision in extraordinary ways.</p>
+      <p>Our role is to discover a story's potential, push creative boundaries, and turn that vision into something people can see, feel and remember.</p></div>
+      <a class="btn hot" href="#comms">Start a project</a>
+    </div>
+    <ul class="services" id="services"></ul>
+  </div>
+</section>
+
+<section class="band glass" id="work" aria-labelledby="wh" data-g="6">
+  <div class="wrap">
+    <div class="head"><div><h2 id="wh">Selected work</h2><p>Films, campaigns and stories we've already brought to life for brands and artists.</p></div><a class="more" href="#portfolio">Full portfolio →</a></div>
+    <div class="folio" id="homeWork"></div>
+  </div>
+</section>
+
+<section class="band" id="missions" aria-labelledby="mh" data-g="1">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 id="mh">Missions</h2><p>The slate. Films, series and animated worlds at every stage of the journey.</p><p class="note" data-t="sample_note"></p></div>
+      <div class="chips" id="filters" role="group" aria-label="Filter missions"></div>
+    </div>
+    <div class="grid3" id="slate"></div>
+  </div>
+</section>
+
+<section class="band glass" id="hangar" aria-labelledby="hh" data-g="2">
+  <div class="wrap">
+    <div class="head"><div><h2 id="hh">Hangar</h2><p>Trailers, teasers and behind-the-scenes from inside the studio.</p></div><a class="more" href="#videos">All videos →</a></div>
+    <div class="screens">
+      <button class="feature" id="feature" type="button"></button>
+      <div class="reels" id="reels"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="archive" aria-labelledby="ah" data-g="3">
+  <div class="wrap">
+    <div class="head"><div><h2 id="ah">Archive</h2><p>Concept art, stills and set photography from across the slate.</p></div><a class="more" href="#gallery">Open the gallery →</a></div>
+    <div class="gallery" id="homeGallery"></div>
+  </div>
+</section>
+
+<section class="band glass" id="transmissions" aria-labelledby="th" data-g="4">
+  <div class="wrap">
+    <div class="head"><div><h2 id="th">Transmissions</h2><p>Notes from the writers' room, the edit bay and the road to release.</p></div><a class="more" href="#blog">All posts →</a></div>
+    <div class="posts" id="homePosts"></div>
+  </div>
+</section>
+
+<section class="band" id="log" aria-labelledby="lh" data-g="5">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 id="lh">Ship's log</h2><p>Studio news, casting calls, open roles and events, newest first.</p></div>
+      <div class="chips" id="logf" role="group" aria-label="Filter log"></div>
+    </div>
+    <ul class="entries" id="entries"></ul>
+  </div>
+</section>
+
+<section class="band glass" id="founders" aria-labelledby="fh" data-g="3">
+  <div class="wrap duo">
+    <div class="faces" id="faces"></div>
+    <div>
+      <h2 id="fh">Led by two co-founders</h2>
+      <p id="foundersLine">TajiK and PhanJ founded Outervision and lead it together.</p>
+      <a class="more" href="#crew">Meet the crew →</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="comms" aria-labelledby="ch" data-g="0">
+  <div class="wrap comms">
+    <div>
+      <h2 id="ch">Open a channel</h2>
+      <p class="lead">Brands, partners, financiers, talent, press and storytellers with a world to pitch: tell us where you want to go.</p>
+      <div class="channels">
+        <div><span>General and partnerships</span><span style="color:var(--ink);font-size:16px" data-t="email_general">hello@outervision.studio</span></div>
+        <div><span>Press</span><span style="color:var(--ink);font-size:16px" data-t="email_press">press@outervision.studio</span></div>
+        <div><span>Careers and crew</span><span style="color:var(--ink);font-size:16px" data-t="email_careers">crew@outervision.studio</span></div>
+      </div>
+    </div>
+    <form id="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="contact">
+      <p class="hp"><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="row">
+        <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+        <label for="f-mail">Email<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label for="f-type">What's this about?
+        <select id="f-type" name="topic"><option>A brand project</option><option>Partnership or financing</option><option>Pitch a story</option><option>Press</option><option>Careers and crew</option><option>Something else</option></select>
+      </label>
+      <label for="f-msg">Message<textarea id="f-msg" name="message" required></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn hot" type="submit" style="justify-self:start">Send transmission</button>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<main id="page" hidden></main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#bridge"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="18" ry="7" fill="none" stroke="#bfe9f2" stroke-width="2" transform="rotate(-20 20 20)"/><circle cx="20" cy="20" r="9" fill="#ff5b3a"/><circle cx="23" cy="17" r="3" fill="#05070b"/></svg>OUTERVISION</a>
+    <nav><a href="#studio">Studio</a><a href="#missions">Missions</a><a href="#portfolio">Portfolio</a><a href="#blog">Blog</a><a href="#gallery">Gallery</a><a href="#videos">Videos</a><a href="#crew">Crew</a><a href="#comms">Comms</a></nav>
+    <small>OUTERVISION. See beyond. Create without limits. © 2026</small>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-label="Details"><button class="x" id="x" aria-label="Close">×</button><div id="dc"></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script>
+{
+/* ---------- fixed look ---------- */
+const P={ember:['#1a0a12','#ff7a4f','#ffd166','#12060a'],tide:['#04131c','#1f6f86','#bfe9f2','#031018'],dusk:['#14101f','#d9516a','#ffc2a8','#0b0812'],ice:['#0a1622','#7fb7c9','#f2fbff','#061019'],jade:['#061410','#2e8b6f','#e7ffd9','#030c09'],void:['#05070b','#3b2a5a','#ff5b3a','#030406']};
+const galaxies=[
+ {n:'the Coral Spiral',t:'spiral',a:'#ff5b3a',b:'#ffe2d6',tilt:-.35},
+ {n:'the Tide Nebula',t:'nebula',a:'#1f8fa8',b:'#bfe9f2',tilt:0},
+ {n:'the Ember Cluster',t:'cluster',a:'#ff7a4f',b:'#ffd9a8',tilt:0},
+ {n:'the Glass Ring',t:'ring',a:'#5fd3e8',b:'#f2fbff',tilt:.3},
+ {n:'the Aurora Reach',t:'nebula',a:'#2e9b74',b:'#d8ffe6',tilt:0},
+ {n:'the Crimson Deep',t:'spiral',a:'#c8243c',b:'#ffc2a8',tilt:.45},
+ {n:'the Twin Suns',t:'ring',a:'#ff9b6b',b:'#bfe9f2',tilt:-.25}
+];
+const caps=['Key art','Environment study','Location scout','Lighting test','Set build','Colour script','Night exterior','Final frame'];
+const kinds=['planet','mount','sun','tide','city'];
+const ic={film:'<rect x="6" y="12" width="24" height="20" rx="3"/><path d="M30 19l8-5v16l-8-5z"/><circle cx="13" cy="8" r="4"/><circle cx="23" cy="8" r="4"/>',doc:'<circle cx="22" cy="22" r="14"/><circle cx="22" cy="22" r="5"/><path d="M22 8v6M22 30v6M8 22h6M30 22h6"/>',dir:'<path d="M8 36l10-24 6 14 4-8 8 18z"/><circle cx="32" cy="10" r="3"/>',motion:'<path d="M6 30c8 0 8-16 16-16s8 16 16 16"/><circle cx="22" cy="14" r="3"/><path d="M6 36h32"/>',anim:'<circle cx="16" cy="18" r="8"/><circle cx="28" cy="26" r="8"/><path d="M8 36h28"/>',digital:'<rect x="8" y="6" width="28" height="32" rx="4"/><path d="M14 14h16M14 20h16M14 26h10"/>'};
+
+/* ---------- content (loaded from /content/*.json, edited in /admin) ---------- */
+let site={},missions=[],posts=[],videos=[],log=[],crew=[],work=[];
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'item';
+const safe=u=>/^(https?:\/\/|\/)/i.test(String(u||'').trim())?String(u).trim():'';
+const fdate=iso=>{const [y,m,d]=String(iso||'').slice(0,10).split('-').map(Number);return new Date(y||2026,(m||1)-1,d||1)};
+const mon=iso=>fdate(iso).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const longd=iso=>fdate(iso).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+const paras=t=>String(t||'').split(/\n\s*\n/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('');
+const md=t=>window.marked&&window.DOMPurify?DOMPurify.sanitize(marked.parse(String(t||''))):paras(t);
+const playIcon='<svg viewBox="0 0 24 24"><path d="M4 2l18 10L4 22z" fill="#140503"/></svg>';
+const ytId=u=>(String(u||'').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/)||[])[1];
+const vmId=u=>(String(u||'').match(/vimeo\.com\/(?:video\/)?(\d+)/)||[])[1];
+function embedSrc(u){const y=ytId(u);if(y)return `https://www.youtube-nocookie.com/embed/${y}?autoplay=1&rel=0`;const v=vmId(u);if(v)return `https://player.vimeo.com/video/${v}?autoplay=1`;return ''}
+const vthumb=v=>safe(v.thumbnail)||(ytId(v.url)?`https://i.ytimg.com/vi/${ytId(v.url)}/hqdefault.jpg`:'');
+let uid=0;
+const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))%2147483646;return h+1};
+function scene(key,pal,kind,w=480,h=320){
+  let s=hash(key);const r=()=>(s=s*16807%2147483647)/2147483647;
+  const [a,b,c,d]=P[pal]||P.void,id='g'+(++uid);kind=kinds.includes(kind)?kind:'planet';
+  let o=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="${id}h"><stop offset="0" stop-color="${c}" stop-opacity=".7"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><linearGradient id="${id}p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#${id})"/>`;
+  for(let i=0;i<46;i++)o+=`<circle cx="${(r()*w).toFixed(1)}" cy="${(r()*h*.6).toFixed(1)}" r="${(r()*1.3+.2).toFixed(2)}" fill="#fff" opacity="${(r()*.8+.1).toFixed(2)}"/>`;
+  const cx=w*(.3+r()*.4),cy=h*(.28+r()*.12);
+  if(kind==='planet'){const R=h*(.24+r()*.08),y=cy+h*.08;o+=`<circle cx="${cx}" cy="${y}" r="${R*1.9}" fill="url(#${id}h)" opacity=".6"/><circle cx="${cx}" cy="${y}" r="${R}" fill="url(#${id}p)"/><ellipse cx="${cx}" cy="${y}" rx="${R*1.7}" ry="${R*.32}" fill="none" stroke="${c}" stroke-opacity=".7" stroke-width="5" transform="rotate(-14 ${cx} ${y})"/>`}
+  else{const R=h*(kind==='sun'?.17:.09);o+=`<circle cx="${cx}" cy="${cy}" r="${R*3}" fill="url(#${id}h)"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="${c}"/>`}
+  for(let L=0;L<3;L++){
+    const y0=h*(.62+L*.12),amp=h*(kind==='mount'?.16:.06)*(1-L*.25),f=.008+r()*.01,ph=r()*9;let pts=`M0 ${h}`;
+    for(let x=0;x<=w;x+=w/30){let y=y0-Math.abs(Math.sin(x*f+ph))*amp-r()*amp*.25;if(kind==='tide')y=y0+Math.sin(x*.03+ph+L)*h*.02;pts+=` L${x.toFixed(1)} ${y.toFixed(1)}`}
+    o+=`<path d="${pts} L${w} ${h}Z" fill="${d}" fill-opacity="${[.45,.72,1][L]}"/>`;
+    if(kind==='city'&&L===1)for(let i=0;i<14;i++){const bw=w*(.03+r()*.04),bx=r()*w,bh=h*(.15+r()*.3);o+=`<rect x="${bx.toFixed(1)}" y="${(y0-bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${d}" fill-opacity=".85"/><rect x="${(bx+bw*.3).toFixed(1)}" y="${(y0-bh+6).toFixed(1)}" width="2" height="${(bh*.5).toFixed(1)}" fill="${c}" opacity=".5"/>`}
+  }
+  return o+'</svg>';
+}
+/* a real image if one was uploaded, otherwise the generated artwork */
+const pic=(url,alt,key,pal,kind,w,h)=>{const u=safe(url);return u?`<img src="${esc(u)}" alt="${esc(alt)}" loading="lazy">`:scene(key,pal,kind,w,h)};
+function portrait(m){
+  const u=safe(m.photo);if(u)return `<img src="${esc(u)}" alt="${esc(m.name)}" loading="lazy">`;
+  const [a,b,c]=P[m.palette]||P.ember,id='pt'+(++uid);
+  return `<svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="${id}" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></radialGradient><radialGradient id="${id}g"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs><rect width="400" height="320" fill="${a}"/><circle cx="200" cy="160" r="150" fill="url(#${id}g)" opacity=".35"/><ellipse cx="200" cy="160" rx="170" ry="44" fill="none" stroke="#bfe9f2" stroke-opacity=".6" stroke-width="4" transform="rotate(-16 200 160)"/><circle cx="200" cy="160" r="96" fill="url(#${id})"/><text x="200" y="176" text-anchor="middle" font-family="Michroma,Sora,sans-serif" font-size="46" fill="#05070b">${esc(m.initials||String(m.name||'').split(/\s+/).map(w=>w[0]).join('').slice(0,2))}</text></svg>`;
+}
+/* album photos: uploaded ones, or generated placeholders while none exist */
+function album(mi){
+  const m=missions[mi];
+  if(m.photos&&m.photos.length)return m.photos.map((p,i)=>({img:p.image,cap:p.caption||m.title+', photo '+(i+1),key:m.title+i,p:m.palette,v:m.art}));
+  return caps.map((c,i)=>({img:'',key:m.title+c,p:m.palette,v:i===0?m.art:kinds[(i+mi)%5],cap:m.title+', '+c.toLowerCase()}));
+}
+const frameArt=(s,w,h)=>pic(s.img,s.cap,s.key,s.p,s.v,w,h);
+
+/* ---------- home ---------- */
+let stage='All',lk='All';
+function drawSlate(){
+  const stages=['All',...new Set(missions.map(m=>m.stage))];
+  $('filters').innerHTML=stages.map(s=>`<button class="chip" type="button" aria-pressed="${s===stage}" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+  $('slate').innerHTML=missions.map((m,i)=>m.stage===stage||stage==='All'?`<button class="card" type="button" data-m="${i}"><div class="art">${pic(m.cover,m.title,m.title,m.palette,m.art)}<span class="tag">${esc(m.stage)}</span></div><div class="txt"><div class="kind">${esc(m.kind)}</div><h3>${esc(m.title)}</h3><p>${esc(m.description)}</p></div></button>`:'').join('');
+}
+const vidArt=(v,w,h)=>pic(vthumb(v),v.title,v.title,v.palette,v.art,w,h);
+function setFeature(i){const r=videos[i],f=$('feature');if(!r){f.hidden=true;return}f.dataset.v=i;f.innerHTML=`${vidArt(r,800,450).replace('<svg','<svg class="sc"').replace('<img','<img class="sc"')}<span class="play">${playIcon}</span><div class="cap"><h3>${esc(r.title)}</h3><span>${esc(r.category)}${r.duration?' · '+esc(r.duration):''}</span></div>`;f.setAttribute('aria-label','Play '+r.title)}
+function drawLog(){
+  const ks=['All',...new Set(log.map(l=>l.kind))];
+  $('logf').innerHTML=ks.map(k=>`<button class="chip" type="button" aria-pressed="${k===lk}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+  $('entries').innerHTML=log.filter(l=>lk==='All'||l.kind===lk).map(l=>`<li><div class="d">${mon(l.date)}<small>${fdate(l.date).getFullYear()}</small></div><div class="k">${esc(l.kind)}</div><div><b>${esc(l.title)}</b><p>${esc(l.text)}</p></div></li>`).join('');
+}
+const postCard=p=>`<a class="post" href="#post-${slug(p.title)}"><div class="art">${pic(p.cover,p.title,p.title,p.palette,p.art)}</div><div class="txt"><div class="meta">${esc(p.category)} · <time datetime="${esc(p.date)}">${longd(p.date)}</time></div><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p></div></a>`;
+function drawHome(){
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=site[el.dataset.t];if(typeof v==='string'){el.textContent=v;el.hidden=!v}});
+  if(site.studio_text)$('studioText').innerHTML=paras(site.studio_text);
+  $('services').innerHTML=(site.services||[]).map(s=>`<li><svg viewBox="0 0 44 44" fill="none" stroke="#bfe9f2" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${ic[s.icon]||ic.film}</svg><div><b>${esc(s.title)}</b><span>${esc(s.text)}</span></div></li>`).join('');
+  drawSlate();
+  $('reels').innerHTML=videos.slice(1,5).map((r,i)=>`<button class="reel" type="button" data-r="${i+1}"><div class="art">${vidArt(r)}</div><div><b>${esc(r.title)}</b><span>${esc(r.category)}${r.duration?' · '+esc(r.duration):''}</span></div></button>`).join('');
+  setFeature(0);
+  const shots=[];missions.forEach((m,i)=>shots.push([i,0]));if(missions[1])shots.push([1,Math.min(6,album(1).length-1)]);if(missions[0])shots.push([0,album(0).length-1]);
+  $('homeGallery').innerHTML=shots.slice(0,8).map(([a,f])=>{const s=album(a)[f];return `<button class="shot" type="button" data-lb="${a}:${f}" aria-label="View ${esc(s.cap)}">${frameArt(s)}<span class="lbl">${esc(s.cap)}</span></button>`}).join('');
+  $('homePosts').innerHTML=posts.length?postCard(posts[0])+`<div class="side">${posts.slice(1,3).map(postCard).join('')}</div>`:'';
+  const wk=work.slice(0,4);
+  $('homeWork').innerHTML=wk.map((w,i)=>workCard(w,i===0)).join('');$('work').hidden=!work.length;
+  drawLog();
+  $('faces').innerHTML=crew.map(m=>`<a class="art" href="#crew" aria-label="${esc(m.name)}">${portrait(m)}</a>`).join('');
+  if(crew.length)$('foundersLine').textContent=crew.map(m=>m.name).join(' and ')+(crew.length>1?' founded Outervision and lead it together.':' leads Outervision.');
+}
+
+const workCard=(w,big)=>`<a class="card${big?' big':''}" href="#work-${slug(w.title)}"><div class="art">${pic(w.cover||vthumb(w),w.title,w.title,w.palette,w.art,big?800:480,big?520:320)}<span class="tag">${esc(w.category)}</span>${w.url?`<span class="mini">${playIcon}</span>`:''}</div><div class="txt"><div class="kind">${esc(w.client)}${w.year?' · '+esc(w.year):''}</div><h3>${esc(w.title)}</h3><p>${esc(w.summary)}</p></div></a>`;
+let workCat='All';
+
+/* ---------- pages ---------- */
+const crumbs=(...c)=>`<nav class="crumbs" aria-label="Breadcrumb"><a href="#bridge">Home</a>${c.map(x=>x[1]?`<span>/</span><a href="#${x[1]}">${esc(x[0])}</a>`:`<span>/</span><span>${esc(x[0])}</span>`).join('')}</nav>`;
+const head=(g,title,lead,c)=>`<section class="band phead" data-g="${g}"><div class="wrap">${c}<h1>${esc(title)}</h1>${lead?`<p>${esc(lead)}</p>`:''}</div></section>`;
+const chips=(list,cur,attr)=>`<div class="head" style="margin-bottom:24px"><div class="chips">${list.map(c=>`<button class="chip" type="button" aria-pressed="${c===cur}" data-${attr}="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`;
+let blogCat='All',vidCat='All';
+const pages={
+  blog(){
+    const list=posts.filter(p=>blogCat==='All'||p.category===blogCat);
+    return head(4,'Transmissions','Stories, craft notes and news from the Outervision crew.',crumbs(['Blog']))+
+    `<section class="band" data-g="4" style="padding-top:0"><div class="wrap">${chips(['All',...new Set(posts.map(p=>p.category))],blogCat,'bc')}<div class="grid3">${list.map(p=>`<a class="card" href="#post-${slug(p.title)}"><div class="art">${pic(p.cover,p.title,p.title,p.palette,p.art)}<span class="tag">${esc(p.category)}</span></div><div class="txt"><div class="meta">${longd(p.date)}</div><h3 style="margin-top:6px">${esc(p.title)}</h3><p>${esc(p.excerpt)}</p></div></a>`).join('')}</div></div></section>`;
+  },
+  post(sl){
+    const i=posts.findIndex(p=>slug(p.title)===sl);if(i<0)return null;const p=posts[i],n=posts[(i+1)%posts.length],g=[4,1,2,5,3][i%5];
+    return `<section class="band phead" data-g="${g}"><div class="wrap">${crumbs(['Blog','blog'],[p.category])}<div class="meta">${esc(p.category)} · ${longd(p.date)}</div><h1 style="margin-top:10px;font-size:clamp(28px,4.6vw,56px);max-width:22ch">${esc(p.title)}</h1></div></section>
+    <section class="band" data-g="${g}" style="padding-top:0"><div class="wrap"><div class="cover">${pic(p.cover,p.title,p.title,p.palette,p.art,1050,450)}</div><article class="article">${p.excerpt?`<p class="lede">${esc(p.excerpt)}</p>`:''}${md(p.body)}</article><div class="next"><a class="more" href="#blog">← All transmissions</a>${posts.length>1?`<a class="more" href="#post-${slug(n.title)}">Next: ${esc(n.title)} →</a>`:''}</div></div></section>`;
+  },
+  portfolio(){
+    const list=work.filter(w=>workCat==='All'||w.category===workCat);
+    return head(6,'Portfolio','Work we have made for brands, artists and organisations: films, campaigns, motion and animation.',crumbs(['Portfolio']))+
+    `<section class="band" data-g="6" style="padding-top:0"><div class="wrap">${chips(['All',...new Set(work.map(w=>w.category))],workCat,'wc')}<div class="folio">${list.map((w,i)=>workCard(w,i===0&&workCat==='All')).join('')}</div><p class="note" style="margin-top:24px" data-t="sample_note">${esc(site.sample_note||'')}</p></div></section>`;
+  },
+  work(sl){
+    const i=work.findIndex(w=>slug(w.title)===sl);if(i<0)return null;const w=work[i],n=work[(i+1)%work.length],g=[6,0,5,2,4,1][i%6];
+    const ph=(w.photos||[]).filter(p=>safe(p.image));
+    return `<section class="band phead" data-g="${g}"><div class="wrap">${crumbs(['Portfolio','portfolio'],[w.title])}<div class="kind">${esc(w.category)}</div><h1 style="margin-top:8px">${esc(w.title)}</h1><p>${esc(w.summary)}</p></div></section>
+    <section class="band" data-g="${g}" style="padding-top:0"><div class="wrap">${w.url&&embedSrc(w.url)?`<button class="reelbox" type="button" data-pv="${i}" aria-label="Play ${esc(w.title)}">${pic(w.cover||vthumb(w),w.title,w.title,w.palette,w.art,1050,590)}<span class="play">${playIcon}</span></button>`:`<div class="cover">${pic(w.cover,w.title,w.title,w.palette,w.art,1050,450)}</div>`}
+    <div class="case"><article class="article">${md(w.body)}</article><aside class="facts"><div><span>Client</span><b>${esc(w.client)}</b></div>${w.year?`<div><span>Year</span><b>${esc(w.year)}</b></div>`:''}<div><span>Category</span><b>${esc(w.category)}</b></div>${(w.services||[]).length?`<div><span>What we did</span><b>${w.services.map(esc).join('<br>')}</b></div>`:''}<div><a class="btn hot" href="#comms">Start a project like this</a></div></aside></div>
+    ${ph.length?`<div class="strip">${ph.map((p,f)=>`<button class="shot" type="button" data-wp="${i}:${f}" aria-label="View ${esc(p.caption||w.title)}"><img src="${esc(safe(p.image))}" alt="${esc(p.caption||w.title)}" loading="lazy"></button>`).join('')}</div>`:''}
+    <div class="next" style="max-width:none"><a class="more" href="#portfolio">← All work</a>${work.length>1?`<a class="more" href="#work-${slug(n.title)}">Next: ${esc(n.title)} →</a>`:''}</div></div></section>`;
+  },
+  gallery(){
+    return head(3,'Gallery','Photo albums from every mission: key art, location scouts, set builds and final frames.',crumbs(['Gallery']))+
+    `<section class="band" data-g="3" style="padding-top:0"><div class="wrap"><div class="grid3">${missions.map((m,i)=>{const a=album(i);return `<a class="card" href="#album-${slug(m.title)}"><div class="art">${frameArt(a[0])}</div><div class="txt"><div class="kind">${esc(m.kind)}</div><h3>${esc(m.title)}</h3><div class="count">${a.length} photos</div></div></a>`}).join('')}</div></div></section>`;
+  },
+  album(sl){
+    const i=missions.findIndex(m=>slug(m.title)===sl);if(i<0)return null;const m=missions[i],fr=album(i),g=[1,2,3,5,4,6][i%6],nx=missions[(i+1)%missions.length];
+    return head(g,m.title,m.description,crumbs(['Gallery','gallery'],[m.title]))+
+    `<section class="band" data-g="${g}" style="padding-top:0"><div class="wrap"><div class="frames">${fr.map((s,f)=>`<button class="shot" type="button" data-lb="${i}:${f}" aria-label="View ${esc(s.cap)}">${frameArt(s)}<span class="lbl">${esc(s.cap.replace(m.title+', ',''))}</span></button>`).join('')}</div><div class="next" style="max-width:none"><a class="more" href="#gallery">← All albums</a>${missions.length>1?`<a class="more" href="#album-${slug(nx.title)}">Next album: ${esc(nx.title)} →</a>`:''}</div></div></section>`;
+  },
+  videos(){
+    return head(2,'Videos','Trailers, showreels and behind-the-scenes films.',crumbs(['Videos']))+
+    `<section class="band" data-g="2" style="padding-top:0"><div class="wrap">${chips(['All',...new Set(videos.map(v=>v.category))],vidCat,'vc')}<div class="grid3">${videos.map((v,i)=>vidCat==='All'||v.category===vidCat?`<button class="card" type="button" data-v="${i}"><div class="art" style="aspect-ratio:16/9">${vidArt(v)}<span class="mini">${playIcon}</span>${v.duration?`<span class="tag">${esc(v.duration)}</span>`:''}</div><div class="txt"><div class="kind">${esc(v.category)}</div><h3>${esc(v.title)}</h3></div></button>`:'').join('')}</div></div></section>`;
+  },
+  crew(){
+    return head(6,'The crew',site.crew_intro||'',crumbs(['Crew']))+
+    `<section class="band" data-g="6" style="padding-top:0"><div class="wrap"><div class="crew">${crew.map(m=>`<article class="member" id="${slug(m.name)}"><div class="art">${portrait(m)}</div><div class="txt"><h3>${esc(m.name)}</h3><div class="role">${esc(m.role)}</div>${paras(m.bio)}<a class="more" href="#comms" style="margin-top:8px">Get in touch →</a></div></article>`).join('')}</div></div></section>
+    <section class="band coral" data-g="-1"><div class="wrap"><h2>${esc(site.philosophy||'Seeing beyond the ordinary.')}</h2></div></section>`;
+  }
+};
+function pageFor(h){
+  if(['blog','gallery','videos','crew','portfolio'].includes(h))return pages[h]();
+  if(h.startsWith('work-'))return pages.work(h.slice(5));
+  if(h.startsWith('post-'))return pages.post(h.slice(5));
+  if(h.startsWith('album-'))return pages.album(h.slice(6));
+  return null;
+}
+const navLinks=[...$('links').querySelectorAll('a')];
+const setOn=key=>navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+key));
+let pageKey='';
+function route(first){
+  const h=decodeURIComponent(location.hash.slice(1)),fromPage=!!pageKey;
+  const html=pageFor(h);
+  if(html){
+    $('home').hidden=true;$('page').hidden=false;$('page').innerHTML=html;pageKey=h;
+    window.scrollTo({top:0,behavior:'instant'});
+    setOn(h.startsWith('post-')?'blog':h.startsWith('album-')?'gallery':h.startsWith('work-')?'portfolio':h);
+  }else{
+    pageKey='';$('page').hidden=true;$('page').innerHTML='';$('home').hidden=false;setOn('');
+    const el=h&&document.getElementById(h);
+    if(el&&fromPage&&!first&&!still){window.scrollTo({top:0,behavior:'instant'});collect();requestAnimationFrame(()=>jumpTo(el))}
+    else if(el)el.scrollIntoView({behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'});
+  }
+  collect();
+}
+function rerender(){const y=scrollY;$('page').innerHTML=pageFor(pageKey);window.scrollTo({top:y,behavior:'instant'});collect()}
+addEventListener('hashchange',()=>route());
+
+/* ---------- interactions ---------- */
+const dlg=$('dlg'),dc=$('dc');let lb=null;
+function show(html){dc.innerHTML=html;if(!dlg.open){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}}
+const close=()=>{lb=null;dc.innerHTML='';if(dlg.close)dlg.close();else dlg.removeAttribute('open')};
+$('x').addEventListener('click',close);
+dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+dlg.addEventListener('close',()=>{lb=null;dc.innerHTML=''});
+function drawLb(){const fr=album(lb.a),s=fr[lb.f];show(`<div class="dv">${frameArt(s,800,450)}</div><div class="db"><div class="dbar"><div><h3>${esc(s.cap)}</h3><div class="meta" style="margin-top:6px">${lb.f+1} of ${fr.length} · <a href="#album-${slug(missions[lb.a].title)}" data-close>Open album</a></div></div><div class="arrows"><button type="button" data-step="-1" aria-label="Previous photo">←</button><button type="button" data-step="1" aria-label="Next photo">→</button></div></div></div>`)}
+function playVid(i){
+  const v=videos[i],src=embedSrc(v.url);
+  show(`<div class="dv">${src?`<iframe src="${esc(src)}" title="${esc(v.title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`:vidArt(v,800,450)+`<span class="play">${playIcon}</span>`}</div><div class="db"><span class="kind">${esc(v.category)}${v.duration?' · '+esc(v.duration):''}</span><h2 style="font-size:clamp(22px,3vw,32px)">${esc(v.title)}</h2>${src?'':'<p>This video will play here once its YouTube or Vimeo link is added.</p>'}</div>`);
+}
+function openMission(i){const m=missions[i];show(`<div class="dv">${pic(m.cover,m.title,m.title,m.palette,m.art,800,450)}</div><div class="db"><div class="kind">${esc(m.kind)} · ${esc(m.stage)}</div><h2 style="font-size:clamp(22px,3vw,32px)">${esc(m.title)}</h2><p>${esc(m.description)}</p><div class="cta" style="margin-top:8px"><a class="btn hot" href="#album-${slug(m.title)}" data-close>View the gallery</a><a class="btn" href="#comms" data-close>Ask about this project</a></div></div>`)}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-s],[data-k],[data-m],[data-r],[data-v],[data-lb],[data-step],[data-close],[data-bc],[data-vc],[data-wc],[data-pv],[data-wp]');if(!t)return;
+  const d=t.dataset;
+  if(d.s!==undefined){stage=d.s;drawSlate()}
+  else if(d.k!==undefined){lk=d.k;drawLog()}
+  else if(d.m!==undefined)openMission(+d.m);
+  else if(d.r!==undefined)setFeature(+d.r);
+  else if(d.v!==undefined)playVid(+d.v);
+  else if(d.lb!==undefined){const [a,f]=d.lb.split(':').map(Number);lb={a,f};drawLb()}
+  else if(d.step!==undefined){const n=album(lb.a).length;lb.f=(lb.f+ +d.step+n)%n;drawLb()}
+  else if(d.close!==undefined)close();
+  else if(d.bc!==undefined){blogCat=d.bc;rerender()}
+  else if(d.vc!==undefined){vidCat=d.vc;rerender()}
+  else if(d.wc!==undefined){workCat=d.wc;rerender()}
+  else if(d.pv!==undefined){const w=work[+d.pv];t.outerHTML=`<div class="reelbox"><iframe src="${esc(embedSrc(w.url))}" title="${esc(w.title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>`}
+  else if(d.wp!==undefined){const [a,f]=d.wp.split(':').map(Number),p=work[a].photos.filter(x=>safe(x.image))[f];show(`<div class="dv"><img src="${esc(safe(p.image))}" alt="${esc(p.caption||work[a].title)}"></div><div class="db"><h3>${esc(p.caption||work[a].title)}</h3></div>`)}
+});
+document.addEventListener('keydown',e=>{if(lb&&dlg.open&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const n=album(lb.a).length;lb.f=(lb.f+(e.key==='ArrowRight'?1:-1)+n)%n;drawLb()}});
+const burger=$('burger'),links=$('links');
+burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+
+/* contact form: posts to Netlify Forms on the live site */
+const form=$('form');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();const ok=$('ok'),err=$('err');ok.classList.remove('show');
+  const v=id=>$(id).value.trim();const name=v('f-name'),mail=v('f-mail'),msg=v('f-msg');
+  if(!name||!msg||!/^\S+@\S+\.\S+$/.test(mail)){err.textContent='Please add your name, a valid email and a message.';return}
+  err.textContent='';
+  const live=!/claude|localhost|127\.0\.0\.1|^$/.test(location.hostname);
+  if(!live){ok.textContent=`Thanks, ${name}. This is a preview, so nothing was sent. On the live site this message goes to your inbox.`;ok.classList.add('show');return}
+  const btn=form.querySelector('[type=submit]');btn.disabled=true;
+  try{
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
+    if(!r.ok)throw new Error(r.status);
+    ok.textContent=`Thanks, ${name}. Your message is on its way and we'll be in touch soon.`;ok.classList.add('show');form.reset();
+  }catch(_){err.textContent=`Sorry, the message couldn't be sent. Please email ${site.email_general||'us'} instead.`}
+  btn.disabled=false;
+});
+const tick=()=>{$('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,15000);
+$('gcount').textContent=galaxies.length;
+
+/* ---------- cockpit starfield ---------- */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('sky'),cx=cv.getContext('2d');
+let W=0,H=0,speed=.6,target=.6,heroOn=true;const stars=[];
+for(let i=0;i<520;i++)stars.push({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random(),pz:0});
+const size=()=>{const dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;if(!W)return;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);sky(true)};
+function sky(once){
+  speed+=(target-speed)*.04;
+  cx.fillStyle='#05070b';cx.fillRect(0,0,W,H);
+  const g=cx.createRadialGradient(W*.7,H*.35,0,W*.7,H*.35,Math.max(W,H)*.7);g.addColorStop(0,'rgba(255,91,58,.10)');g.addColorStop(1,'rgba(5,7,11,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  const fx=W*.42,fy=H*.42,sc=Math.max(W,H)*.3;
+  for(const s of stars){
+    s.pz=s.z;if(!once&&!still)s.z-=.0016*speed;
+    if(s.z<=.02){s.x=Math.random()*2-1;s.y=Math.random()*2-1;s.z=1;s.pz=1}
+    const x=fx+s.x/s.z*sc,y=fy+s.y/s.z*sc,px=fx+s.x/(s.pz+.0016*speed*6)*sc,py=fy+s.y/(s.pz+.0016*speed*6)*sc;
+    if(x<0||x>W||y<0||y>H)continue;
+    const a=Math.min(1,(1-s.z)*1.4),rad=(1-s.z)*1.6+.2;
+    if(speed>2){cx.strokeStyle=`rgba(191,233,242,${a})`;cx.lineWidth=rad;cx.beginPath();cx.moveTo(px,py);cx.lineTo(x,y);cx.stroke()}
+    else{cx.fillStyle=`rgba(238,242,244,${a})`;cx.beginPath();cx.arc(x,y,rad,0,7);cx.fill()}
+  }
+}
+const sro=new ResizeObserver(size);sro.observe(cv);
+const hio=new IntersectionObserver(es=>{heroOn=es[0].isIntersecting});hio.observe($('bridge'));
+$('warp').addEventListener('click',()=>{const on=target<2;target=on?14:.6;$('warp').textContent=on?'Drop out of warp':'Engage warp';$('drive').textContent=on?'Warp':'Cruise'});
+
+/* ---------- warp jump: in-page links fly to their section ---------- */
+let jumping=null,vel=0,lastY=0;
+const ease=t=>t<.5?4*t**3:1-((-2*t+2)**3)/2;
+function arrive(el){el.classList.remove('arrive');void el.offsetWidth;el.classList.add('arrive');setTimeout(()=>el.classList.remove('arrive'),1300)}
+function jumpTo(el){
+  const top=Math.max(0,el.getBoundingClientRect().top+scrollY-(el.id==='bridge'?0:64));
+  if(jumping){cancelAnimationFrame(jumping.raf);jumping=null}
+  if(still){window.scrollTo({top,behavior:'instant'});arrive(el);return}
+  const y0=scrollY,d=top-y0,dur=Math.min(1900,Math.max(900,650+Math.abs(d)*.16)),t0=performance.now();
+  const label=(el.querySelector('h1,h2')||{}).textContent||'';
+  $('gname').textContent='Jumping to '+label;document.body.classList.add('jumping');
+  if(heroOn)target=14;
+  const end=()=>{jumping=null;document.body.classList.remove('jumping');target=$('warp').textContent.startsWith('Drop')?14:.6;lastName='';arrive(el)};
+  const step=now=>{const p=Math.min(1,(now-t0)/dur);window.scrollTo(0,y0+d*ease(p));if(p<1)jumping.raf=requestAnimationFrame(step);else end()};
+  jumping={raf:requestAnimationFrame(step),end};
+}
+const stopJump=()=>{if(jumping){cancelAnimationFrame(jumping.raf);jumping.end()}};
+addEventListener('wheel',stopJump,{passive:true});addEventListener('touchstart',stopJump,{passive:true});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const id=a.getAttribute('href').slice(1),el=id&&document.getElementById(id);
+  if(!el||$('home').hidden||!$('home').contains(el))return;
+  e.preventDefault();
+  if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+  jumpTo(el);
+});
+
+/* ---------- galaxy voyage ---------- */
+const cos=$('cosmos'),gx=cos.getContext('2d');
+let CW=0,CH=0,secs=[],sprites={},field=[],shoot=null,lastName='';
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+function sprite(i){
+  if(sprites[i])return sprites[i];
+  const g=galaxies[i],S=Math.round(Math.min(1000,Math.max(CW,CH)*.95)),R=S/2,c=document.createElement('canvas');c.width=c.height=S;
+  const x=c.getContext('2d');x.globalCompositeOperation='lighter';
+  let s=hash(g.n);const r=()=>(s=s*16807%2147483647)/2147483647;
+  const A=rgb(g.a),B=rgb(g.b);
+  const core=x.createRadialGradient(R,R,0,R,R,R*(g.t==='nebula'?.8:.32));core.addColorStop(0,`rgba(${B},.6)`);core.addColorStop(.4,`rgba(${A},.25)`);core.addColorStop(1,`rgba(${A},0)`);x.fillStyle=core;x.fillRect(0,0,S,S);
+  const dot=(px,py,sz,col,al)=>{x.fillStyle=`rgba(${col},${al})`;x.beginPath();x.arc(px,py,sz,0,7);x.fill()};
+  if(g.t==='spiral'){
+    for(let k=0;k<3200;k++){const arm=k%3,d=r()**.6,ang=arm*2.094+d*5.4+(r()-.5)*(.9-d*.5),rad=d*R*.95,jit=(r()-.5)*R*.06;dot(R+Math.cos(ang)*rad+jit,R+(Math.sin(ang)*rad+jit)*.5,r()*1.5*(1-d*.4)+.3,mix(B,A,Math.min(1,d*1.4)),.35+r()*.4)}
+  }else if(g.t==='ring'){
+    for(let k=0;k<700;k++){const rad=Math.abs(r()+r()-1)*R*.18,ang=r()*6.283;dot(R+Math.cos(ang)*rad,R+Math.sin(ang)*rad*.55,r()*1.4+.3,B,.5)}
+    for(let k=0;k<2600;k++){const ang=r()*6.283,rad=R*(.7+(r()+r()-1)*.12);dot(R+Math.cos(ang)*rad,R+Math.sin(ang)*rad*.55,r()*1.6+.3,mix(A,B,r()*.5),.3+r()*.45)}
+  }else if(g.t==='cluster'){
+    for(let k=0;k<3200;k++){const ang=r()*6.283,rad=R*.85*Math.sqrt(-2*Math.log(r()+1e-6))*.28;dot(R+Math.cos(ang)*rad,R+Math.sin(ang)*rad,r()*1.5+.3,mix(B,A,Math.min(1,rad/R*1.6)),.3+r()*.5)}
+  }else{
+    for(let k=0;k<60;k++){const ang=r()*6.283,rad=r()*R*.55,bx=R+Math.cos(ang)*rad,by=R+Math.sin(ang)*rad*.7,br=R*(.12+r()*.3),col=r()<.6?A:B,gr=x.createRadialGradient(bx,by,0,bx,by,br);gr.addColorStop(0,`rgba(${col},${.07+r()*.09})`);gr.addColorStop(1,`rgba(${col},0)`);x.fillStyle=gr;x.fillRect(bx-br,by-br,br*2,br*2)}
+    for(let k=0;k<500;k++){const ang=r()*6.283,rad=r()*R*.8;dot(R+Math.cos(ang)*rad,R+Math.sin(ang)*rad*.7,r()*1.3+.2,B,.3+r()*.5)}
+  }
+  return sprites[i]=c;
+}
+function sizeCosmos(){
+  const dpr=Math.min(devicePixelRatio||1,1.5);CW=innerWidth;CH=innerHeight;cos.width=CW*dpr;cos.height=CH*dpr;gx.setTransform(dpr,0,0,dpr,0,0);sprites={};
+  field=[];for(let i=0;i<260;i++)field.push({x:Math.random()*CW,y:Math.random()*CH*2,l:i%3,ph:Math.random()*6,s:Math.random()*1.2+.3});
+  collect();
+}
+function collect(){secs=[...document.querySelectorAll('main:not([hidden]) [data-g]')].map(el=>({el,g:+el.dataset.g}))}
+function voyage(t){
+  gx.fillStyle='#05070b';gx.fillRect(0,0,CW,CH);
+  const sy=scrollY,ts=still?0:t/1000;
+  vel=still?0:vel*.6+(sy-lastY)*.4;lastY=sy;
+  for(const s of field){const sp=[.08,.18,.35][s.l];const y=((s.y-sy*sp)%(CH*2)+CH*2)%(CH*2)-CH*.5;if(y<-5||y>CH+5)continue;const tw=still?.8:.55+.45*Math.sin(ts*(1+s.l)+s.ph),al=tw*(.35+s.l*.25),sz=s.s+s.l*.4,L=Math.min(180,Math.abs(vel)*sp*6);
+    if(L>3){gx.strokeStyle=`rgba(191,233,242,${Math.min(1,al*1.4)})`;gx.lineWidth=sz;gx.beginPath();gx.moveTo(s.x,y);gx.lineTo(s.x,y+Math.sign(vel)*L);gx.stroke()}
+    else{gx.fillStyle=`rgba(238,242,244,${al})`;gx.fillRect(s.x,y,sz,sz)}}
+  let best=null,bw=0;const seen=new Map();
+  for(let k=0;k<secs.length;k++){
+    const {el,g}=secs[k];if(g<0)continue;const b=el.getBoundingClientRect();if(b.bottom<-CH||b.top>CH*2)continue;
+    const c=(b.top+b.bottom)/2,w=Math.max(0,1-Math.abs(c-CH/2)/(Math.max(b.height,CH)*.75));if(!w)continue;
+    const prev=seen.get(g);if(prev&&prev.w>=w)continue;seen.set(g,{w,c,k});
+  }
+  for(const [g,{w,c,k}] of seen){
+    const sp=sprite(g),S=sp.width,side=k%2?.74:.26,y=CH/2+(c-CH/2)*.3,x=CW*side+(CW<700?(side<.5?-CW*.1:CW*.1):0);
+    gx.save();gx.globalAlpha=Math.min(1,w*1.25)*.95;gx.translate(x,y);gx.rotate(galaxies[g].tilt+(still?0:ts*.01)+sy*.00012);gx.drawImage(sp,-S/2,-S/2);gx.restore();
+    if(w>bw){bw=w;best=g}
+  }
+  if(!still){
+    if(!shoot&&Math.random()<.004)shoot={x:Math.random()*CW,y:Math.random()*CH*.5,vx:-(6+Math.random()*6),vy:3+Math.random()*3,life:1};
+    if(shoot){gx.strokeStyle=`rgba(191,233,242,${shoot.life})`;gx.lineWidth=1.5;gx.beginPath();gx.moveTo(shoot.x,shoot.y);gx.lineTo(shoot.x-shoot.vx*10,shoot.y-shoot.vy*10);gx.stroke();shoot.x+=shoot.vx;shoot.y+=shoot.vy;shoot.life-=.02;if(shoot.life<=0)shoot=null}
+  }
+  $('pill').style.opacity=heroOn&&!$('home').hidden?0:1;
+  const name=best===null?'Home port':galaxies[best].n;
+  if(!jumping&&name!==lastName){lastName=name;$('gname').textContent=name;const col=best===null?'#ff5b3a':galaxies[best].a;$('dot').style.background=col;$('dot').style.boxShadow='0 0 12px '+col}
+}
+function loop(t){if(heroOn&&!$('home').hidden&&!still)sky(false);voyage(t);if(!still)requestAnimationFrame(loop)}
+addEventListener('resize',sizeCosmos);
+if(still)addEventListener('scroll',()=>voyage(0),{passive:true});
+sizeCosmos();requestAnimationFrame(loop);
+
+/* ---------- load content, then draw ---------- */
+const byDate=(a,b)=>String(b.date||'').localeCompare(String(a.date||''));
+const get=n=>fetch(`content/${n}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(n);return r.json()});
+Promise.all(['site','missions','posts','videos','log','crew','portfolio'].map(n=>get(n).catch(()=>({items:[]})))).then(([s,m,p,v,l,c,w])=>{
+  site=s||{};missions=m.items||[];posts=(p.items||[]).slice().sort(byDate);videos=v.items||[];log=(l.items||[]).slice().sort(byDate);crew=c.items||[];work=w.items||[];
+  drawHome();route(true);
+}).catch(()=>{$('slate').innerHTML='<p style="color:var(--dim)">The studio content could not be loaded. Please refresh the page.</p>';route(true)});
+}
+</script>
+</body>
+</html>
